@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="陳思瑄 Chen Szu-Hsuan 個人設計作品集：品牌、展覽與海報設計。">
+<title>陳思瑄 作品集</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;800&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;800&display=swap">
+<style>
+/* 版面：白底大量留白；頂部作品圖條 + 超大名字；作品以不規則網格散布（Grid / List 切換、分類篩選）；點作品開啟專案頁；底部細小等寬字導覽 */
+:root{
+  --bg:#ffffff; --fg:#0b0b0b; --muted:#8a8a87; --line:#e6e6e3; --tile:#f2f2ef; --red:#e8341c;
+  --display:"Inter Tight","Noto Sans TC","Helvetica Neue",Arial,sans-serif;
+  --body:"Inter Tight","Noto Sans TC","Helvetica Neue",Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0d0d0d;--fg:#f2f2f0;--muted:#8d8d89;--line:#262624;--tile:#1a1a19;--red:#ff5a40;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d0d0d;--fg:#f2f2f0;--muted:#8d8d89;--line:#262624;--tile:#1a1a19;--red:#ff5a40;color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.02em;line-height:1.6}
+.muted{color:var(--muted)}
+
+.top{display:flex;justify-content:space-between;gap:16px;padding-block:14px;flex-wrap:wrap}
+.top nav{display:flex;gap:18px;flex-wrap:wrap}
+.top a{text-decoration:none}
+.top a:hover{text-decoration:underline}
+
+.strip{display:flex;overflow:hidden;padding-block:4px}
+.strip-track{display:flex;gap:6px;padding-right:6px;animation:slide 90s linear infinite;flex:0 0 auto}
+.strip:hover .strip-track{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-100%)}}
+@media (prefers-reduced-motion:reduce){.strip-track{animation:none}}
+.strip img{height:clamp(72px,9vw,120px);width:auto;max-width:none;cursor:pointer;background:var(--tile)}
+
+.hero h1{font-family:var(--display);font-weight:800;letter-spacing:-.055em;line-height:.86;margin:0;padding-block:10px 0;font-size:clamp(40px,12.4vw,210px);white-space:nowrap}
+.intro{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;padding-block:28px 120px}
+.intro p{margin:0}
+.intro .lead{grid-column:1/span 7;font-size:clamp(18px,2vw,24px);line-height:1.35;letter-spacing:-.01em;text-wrap:balance}
+.intro .lead button{all:unset;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.intro .meta{grid-column:9/span 4;display:grid;grid-template-columns:1fr 1fr;gap:16px;align-content:start}
+@media (max-width:760px){.intro .lead,.intro .meta{grid-column:1/-1}.intro{padding-block:20px 72px}}
+
+.work-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px 24px;border-top:1px solid var(--line);padding-block:12px 40px;flex-wrap:wrap}
+.views,.filters{display:flex;gap:4px;flex-wrap:wrap;font-size:18px;letter-spacing:-.01em;align-items:baseline}
+.filters{gap:14px;font-family:var(--mono);font-size:11px}
+.views button,.filters button{all:unset;cursor:pointer;color:var(--muted)}
+.views button[aria-pressed="true"]{color:var(--fg);font-style:italic;text-decoration:underline;text-underline-offset:3px}
+.filters button[aria-pressed="true"]{color:var(--fg);text-decoration:underline;text-underline-offset:3px}
+.views button:focus-visible,.filters button:focus-visible{outline:2px solid var(--fg)}
+
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:clamp(16px,4vw,64px);row-gap:clamp(48px,8vw,110px);align-items:center;padding-bottom:140px}
+.item{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:8px;min-width:0}
+.item .img{background:var(--tile);overflow:hidden}
+.item img{width:100%;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.item:hover img{transform:scale(1.03)}
+.item .cap{display:flex;justify-content:space-between;gap:8px;opacity:0;transition:opacity .25s}
+.item:hover .cap,.item:focus-visible .cap{opacity:1}
+.item:focus-visible{outline:2px solid var(--fg);outline-offset:4px}
+@media (hover:none){.item .cap{opacity:1}}
+@media (max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:520px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:40px}}
+
+.list{padding-bottom:140px}
+.row{all:unset;cursor:pointer;display:grid;grid-template-columns:40px minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr) 56px;gap:16px;padding-block:14px;border-bottom:1px solid var(--line);align-items:center;width:100%}
+.row:hover{background:var(--tile)}
+.row:focus-visible{outline:2px solid var(--fg)}
+.row .t{font-size:18px;letter-spacing:-.01em}
+@media (max-width:700px){.row{grid-template-columns:32px minmax(0,1fr) 48px}.row .c,.row .d{display:none}}
+
+.block{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;border-top:1px solid var(--line);padding-block:12px 120px}
+.block .label{grid-column:1/span 3}
+.block .body{grid-column:4/span 9;min-width:0}
+.about .txt{font-size:clamp(18px,2vw,24px);line-height:1.4;letter-spacing:-.01em;max-width:34em}
+.about .txt p{margin:0 0 1em}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:24px}
+.facts dt{color:var(--muted);margin-bottom:6px}
+.facts dd{margin:0}
+.cv{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:6px 16px;margin:0;font-variant-numeric:tabular-nums}
+.cv .y{color:var(--muted)}
+.cv .r{text-align:right}
+.cv .gap{grid-column:1/-1;height:14px}
+.cvwrap{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.cvwrap h3{font-family:var(--mono);font-size:11px;font-weight:500;color:var(--muted);margin:0 0 14px;letter-spacing:.04em}
+@media (max-width:900px){.cvwrap{grid-template-columns:1fr}}
+@media (max-width:760px){.block .label,.block .body{grid-column:1/-1}.facts{grid-template-columns:1fr 1fr}.block{padding-block:12px 72px}}
+
+footer{border-top:1px solid var(--line);padding-block:16px 24px}
+.foot{display:grid;grid-template-columns:auto 1fr 1fr;gap:24px;align-items:end}
+.foot .mark{font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-.04em;line-height:1}
+.foot nav{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px}
+.foot p{margin:0}
+@media (max-width:760px){.foot{grid-template-columns:1fr}}
+
+/* project panel */
+.panel{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto;overscroll-behavior:contain}
+.panel-in{padding-top:calc(env(safe-area-inset-top,0px) + 14px);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 80px)}
+.panel-bar{display:flex;justify-content:space-between;gap:16px;position:sticky;top:0;background:var(--bg);padding-block:12px;z-index:2}
+.panel-bar button{all:unset;cursor:pointer}
+.panel-bar button:hover{text-decoration:underline}
+.panel-bar button:focus-visible{outline:2px solid var(--fg)}
+.p-title{font-family:var(--display);font-weight:800;letter-spacing:-.045em;line-height:.95;font-size:clamp(40px,8vw,120px);margin:24px 0 0;text-wrap:balance}
+.p-head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;padding-block:28px 56px}
+.p-head .quote{grid-column:1/span 6;font-size:clamp(18px,2vw,24px);line-height:1.35;letter-spacing:-.01em;margin:0}
+.p-head .desc{grid-column:1/span 6;margin:0;max-width:36em;color:var(--fg)}
+.p-head .desc.en{color:var(--muted);font-size:13px}
+.p-head dl{grid-column:8/span 5;grid-row:1/span 3;display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px 16px;margin:0;align-content:start}
+.p-head dt{color:var(--muted)}
+.p-head dd{margin:0}
+@media (max-width:760px){.p-head .quote,.p-head .desc,.p-head dl{grid-column:1/-1;grid-row:auto}}
+.p-imgs{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(16px,3vw,40px);align-items:start}
+.p-imgs img{background:var(--tile);width:100%}
+.p-imgs img:nth-child(1){grid-column:1/-1}
+.p-imgs img:nth-child(2n){grid-column:1/span 7}
+.p-imgs img:nth-child(2n+3){grid-column:8/span 5;margin-top:18vw}
+.p-imgs.posters img{grid-column:auto/span 4!important;margin-top:0!important}
+@media (max-width:600px){.p-imgs img,.p-imgs.posters img{grid-column:1/-1!important;margin-top:0!important}}
+.p-next{margin-top:80px;border-top:1px solid var(--line);padding-top:12px;display:flex;justify-content:space-between}
+.p-next button{all:unset;cursor:pointer;font-size:18px;letter-spacing:-.01em}
+.p-next button:hover{text-decoration:underline}
+body.locked{overflow:hidden}
+</style>
+<style>[hidden]{display:none!important}body{margin:0}</style>
+</head>
+<body>
+
+
+<div class="wrap">
+  <header class="top mono">
+    <nav aria-label="主選單"><a href="#work">作品 Work</a><a href="#about">關於 About</a><a href="#cv">經歷 CV</a><a href="#contact">聯絡 Contact</a></nav>
+    <span><span id="clock">--:--</span> 台北，TW</span>
+  </header>
+</div>
+
+<div class="strip" aria-label="作品縮圖"><div class="strip-track" id="strip"></div><div class="strip-track" id="strip2" aria-hidden="true"></div></div>
+
+<div class="wrap">
+  <section class="hero"><h1>Chen Szu-Hsuan</h1></section>
+
+  <section class="intro">
+    <p class="lead">陳思瑄，國立臺灣藝術大學視覺傳達設計系。作品分為三品：<button data-f="brand">一品・品味</button>的品牌設計、<button data-f="exhibit">二品・品質</button>的展覽設計，與<button data-f="poster">三品・品性</button>的海報設計。</p>
+    <div class="meta mono">
+      <div>現居<br>台北，台灣</div>
+      <div>學歷<br>臺藝大 視傳系<br>2023–2027</div>
+      <div>專長<br>Branding / Exhibition<br>Poster / Packaging</div>
+      <div>獲獎<br>Red Dot Award<br>iF Design 入圍</div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="work-head">
+      <div class="views" role="group" aria-label="檢視方式">View&nbsp;<button id="v-grid" aria-pressed="true">Grid</button> / <button id="v-list" aria-pressed="false">List</button></div>
+      <div class="filters" role="group" aria-label="作品分類" id="filters"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="list" id="list" hidden></div>
+  </section>
+
+  <section class="block about" id="about">
+    <div class="label mono">關於 About</div>
+    <div class="body">
+      <div class="txt">
+        <p>因為視覺，讓我擁有發現美的能力；<br>因為傳達，讓我與人拉近了距離；<br>因為設計，讓我更認識這個世界。</p>
+      </div>
+      <p class="mono muted" style="max-width:60ch">好的品牌不只是視覺符號，更是一種生活調性的呈現。從品牌、展覽到海報，我透過符號與載體，把文化細節收斂成經得起時間咀嚼的日常品味。</p>
+      <dl class="facts mono" id="contact">
+        <div><dt>Email</dt><dd>a0909040221@gmail.com</dd></div>
+        <div><dt>Instagram</dt><dd>@2016_4_17_</dd></div>
+        <div><dt>Phone</dt><dd>+886 0909040221</dd></div>
+        <div><dt>Skills</dt><dd>Illustrator / Photoshop / After Effects / TouchDesigner</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="block" id="cv">
+    <div class="label mono">經歷 CV</div>
+    <div class="body cvwrap">
+      <div>
+        <h3>AWARDS &amp; EXHIBITIONS</h3>
+        <dl class="cv mono">
+          <span class="y">2023</span><span>Red Dot Award｜怪美粒 Ugly Produce</span><span class="r">紅點獎</span>
+          <span class="y"></span><span>iF Design Student Award</span><span class="r">全球 300 強</span>
+          <span class="y"></span><span>臺灣國際學生創意設計大賽</span><span class="r">決選入圍</span>
+          <span class="gap"></span>
+          <span class="y">2024</span><span>長榮航空 ESG 永續創新設計競賽</span><span class="r">銀獎</span>
+          <span class="y"></span><span>金犢獎｜石家莊旅遊形象設計</span><span class="r">第三名</span>
+          <span class="y"></span><span>Hi Café「台灣 就・很・美」咖啡杯繪畫比賽</span><span class="r">最佳設計獎</span>
+          <span class="y"></span><span>教育部「設計戰國策」</span><span class="r">國際競賽獎勵金</span>
+          <span class="gap"></span>
+          <span class="y">2025</span><span>昆山媽祖盃 青年花燈設計比賽</span><span class="r">第三名</span>
+          <span class="y"></span><span>大港經典品牌升級提案競賽</span><span class="r">入圍</span>
+          <span class="gap"></span>
+          <span class="y">2026</span><span>大專盃會展設施創意設計競賽</span><span class="r">佳作</span>
+          <span class="y"></span><span>共構生成：研究轉為實踐的行動展</span><span class="r">參展</span>
+        </dl>
+      </div>
+      <div>
+        <h3>PRACTICE &amp; TEACHING</h3>
+        <dl class="cv mono">
+          <span class="y">2025</span><span>富博創意有限公司</span><span class="r">設計實習</span>
+          <span class="y"></span><span>小盒子藝術教育</span><span class="r">設計美學教師</span>
+          <span class="y"></span><span>臺藝大 舞蹈系班級創作展｜事故現場</span><span class="r">主視覺設計</span>
+          <span class="y"></span><span>臺藝大 視傳系班展｜端好菜</span><span class="r">主視覺設計</span>
+          <span class="gap"></span>
+          <span class="y">2026</span><span>DAiART 戴藝術</span><span class="r">設計課程教師</span>
+          <span class="y"></span><span>藝術家 韓宜汝創作個展｜入夢</span><span class="r">主視覺設計</span>
+          <span class="y"></span><span>加達輪胎</span><span class="r">品牌制服與插畫設計委託</span>
+          <span class="gap"></span>
+          <span class="y">2021</span><span>二信高中 廣告設計科</span><span class="r">2021–2023</span>
+          <span class="y">2023</span><span>國立臺灣藝術大學 視覺傳達設計系</span><span class="r">2023–2027</span>
+        </dl>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap foot mono">
+    <div>
+      <div class="mark">Szu-Hsuan</div>
+      <nav aria-label="頁尾選單"><a href="#work">Work</a><a href="#about">About</a><a href="#cv">CV</a><a href="#contact">Contact</a></nav>
+    </div>
+    <p>陳思瑄 Chen Szu-Hsuan，國立臺灣藝術大學視覺傳達設計系，從事品牌、展覽與海報設計。</p>
+    <p>合作洽詢：a0909040221@gmail.com<br>IG @2016_4_17_　Tel +886 0909040221<br>© 2026 Chen Szu-Hsuan. All rights reserved.</p>
+  </div>
+</footer>
+
+<div class="panel" id="panel" hidden role="dialog" aria-modal="true" aria-labelledby="p-title">
+  <div class="panel-in wrap" id="panel-in"></div>
+</div>
+
+<script>
+const CAT={brand:"一品・品味 Brand",exhibit:"二品・品質 Exhibition",poster:"三品・品性 Poster",more:"獲獎與其他 More"};
+const W=[
+ {id:"bound",cat:"brand",zh:"界 BOUND",en:"運動員美妝保養品牌",yr:"2025",team:"3 人團隊",role:"概念發想、主視覺設計、動態設計、產品包裝設計",
+  q:"過去不被理解、現在變成趨勢。",
+  d:"運動員在競技場上閃耀的自信美，已成為不可阻擋的新時代趨勢。界 BOUND 專為運動員打造的美妝保養品牌，無論是賽前蓄勢待發的準備，還是賽後的能量修復，從起跑線到領獎台，給予你最絕對的支持。",
+  e:"The confident beauty of athletes is an unstoppable trend. BOUND is crafted for athletes, from pre-game prep to post-game recovery, and onto the podium.",
+  img:["bound-1","bound-2","bound-3"]},
+ {id:"bonvente",cat:"brand",zh:"膨風茶 BON VENTÉ",en:"東方美人茶與幸運餅乾",yr:"2026",team:"2 人團隊",role:"概念發想、主視覺設計、包裝設計、攝影、網站設計",
+  q:"化不幸為幸運。",
+  d:"東方美人茶在台灣早期曾被譏笑為「膨風茶」，因蟲害殘葉而起，卻也因此淬煉出獨特的熟果蜜香，百年後更在法國世界茶葉大賽（AVPA）屢獲殊榮。我們將小綠葉蟬叮咬的傷痕轉譯為「化不幸為幸運」的象徵，將品茶體驗結合幸運餅乾，並延伸出讓消費者投稿微不幸的互動網站。",
+  e:"Translating cicada scars into symbols of reverse fortune, this project pairs Oriental Beauty tea with fortune cookies and an interactive microsite for sharing personal misfortunes.",
+  img:["bonvente-1","bonvente-2"]},
+ {id:"haven",cat:"brand",zh:"棲間釀 HAVEN BREW",en:"雲林在地醬油品牌",yr:"2025",team:"個人創作",role:"概念發想、主視覺設計、插畫繪製、包裝設計、攝影",
+  q:"候鳥來去，常鳥長留，正如雲林的時間，在釀與息之間流動。",
+  d:"台灣最具時間節奏的地方是雲林，從上游的濁水溪山脈，到下游的口湖、四湖濕地，時間在這裡被分成兩種形態：一種在醬缸裡發酵成味，一種在潮間帶靜靜歇息成生態。「棲間釀」以這兩種時間為靈感，將西螺的黑豆釀造文化與沿海候鳥棲息的景象交織，釀出屬於雲林的醬香味。",
+  e:"Haven Brew blends the black bean brewing culture of Xiluo with the sanctuary of migratory birds, distilling the slow-paced essence of Yunlin into soy sauce.",
+  img:["haven-1","haven-2","haven-3"]},
+ {id:"wax",cat:"brand",zh:"蠟費時間 WAX O'CLOCK",en:"香氛沙蠟品牌",yr:"2025",team:"5 人團隊",role:"概念發想、視覺設計、包裝設計、動態呈現",
+  q:"點燃，沈浸，感受時間。",
+  d:"蠟費時間是一個專注於「時間與氣味」的香氛沙蠟品牌。以創造個人化休憩時間為核心，讓使用者在短暫的片刻中完全放空，感受時空與香氣的交融。將一天劃分為六個日常香氣時段，以沙蠟為核心材質，藉由沙蠟的時限性讓短暫燃燒成為生活裡放鬆的調劑。",
+  e:"A fragrance sand wax brand focused on time and scent, dividing the day into six daily scent intervals.",
+  img:["wax-1","wax-2"]},
+ {id:"who",cat:"exhibit",zh:"鬍 WHO ARE YOU",en:"鬍子文化展覽",yr:"2025",team:"5 人團隊",role:"概念發想、主視覺設計、展覽識別、網站設置、攝影",
+  q:"嘴上無毛，辦事不牢。鬍子不僅是毛髮，更是一種語言。",
+  d:"以茂密的毛髮肌理填滿「鬍」字的筆劃骨架，並透過手繪筆觸勾勒出性格各異的鬍子人物。觀眾穿梭於角色之間，不只能認識不同鬍型背後的符號與文化意涵，更能投射自我：「如果是我，會擁有哪種鬍型？」展覽從時間軸的演進、地域文化的符號象徵到東亞鬍子文化三大視角切入。",
+  e:"Through three perspectives (history, regional traditions and East Asian culture) the exhibition unfolds a witty yet thoughtful world of facial hair.",
+  img:["who-1","who-2","who-3"]},
+ {id:"ciao",cat:"exhibit",zh:"腸設展 CIAO",en:"在地文化與創意成果展",yr:"2026",team:"3 人團隊",role:"概念發想、主視覺設計、識別設計、動線規劃、展場佈置",
+  q:"每個作品都是風味不同的香腸。",
+  d:"以「腸設展 CIAO」為核心，為設計系 30 位同學「在地文化」課程的成果做策劃。結合香腸本身不同地域、形式多元的概念，建立「作品即香腸」的設計框架：以腸衣隱喻規格限制、肉餡比擬在地田調、灌製過程呼應設計轉譯，將各自獨立的創作收斂轉化。",
+  e:"A curatorial framework of “Project as Sausage” that turns 30 independent creative trajectories into one collective showcase.",
+  img:["ciao-1","ciao-2","ciao-3"]},
+ {id:"look",cat:"exhibit",zh:"看看你 LOOK YOU",en:"沉浸式互動展覽",yr:"2023",team:"2 人團隊",role:"概念發想、主視覺設計、網站設計、動線規劃、展場佈置",
+  q:"Look for，是尋找，也是一種期盼。",
+  d:"我們習慣在日常的凝視與他人的眼光裡反覆審視自己，越是苛求，越容易弄丟最本來的模樣。這是一場沉浸式展覽體驗：帶著手機走進空間，循著實物展品與指引慢慢前行，透過展覽的視角，重新好好看看自己。",
+  e:"An immersive spatial experience: step inside with your phone, follow the objects and quiet cues, and re-encounter yourself.",
+  img:["look-1","look-2"]},
+ {id:"ghost",cat:"exhibit",zh:"鬼網 GHOST GEAR",en:"互動裝置海洋議題作品",yr:"2024",team:"3 人團隊",role:"概念發想、視覺設計、互動製作（TouchDesigner）、影片製作",
+  q:"以互動裝置形式呈現的海洋議題作品。",
+  d:"鬼網是指被廢棄的漁具與漁網，在我們看不見的地方持續捕魚，形成對海洋生物的「無差別襲擊」。觀者能以手部動作操控鬼網，鬼網在水母群裡飄蕩，兩者造型的相似性，也是讓許多生物被控制的原因。",
+  e:"Viewers use their hands to manipulate ghost nets drifting among jellyfish, built in TouchDesigner.",
+  img:["ghost-1","ghost-2"]},
+ {id:"melon",cat:"poster",zh:"WATERMELON",en:"西瓜系列海報",yr:"2025",team:"個人創作",role:"海報設計",
+  q:"海報是在平面上與大眾對話的窗口。",
+  d:"以日常的西瓜為靈感，探索有機自然與幾何圖形之間的關係。將瓜皮紋理與果肉纖維，轉化為幾何圖形與肌理模組，經由多種排列組合，重構西瓜在平面海報上的視覺張力。",
+  e:"Abstracting rind textures and pulp fibers into modular shapes, the posters translate sensory details into pure visual rhythm.",
+  img:["melon-1"]},
+ {id:"posters",cat:"poster",zh:"海報選輯",en:"Poster Collection",yr:"2024–2026",team:"個人創作",role:"海報設計",
+  q:"在字體排印、材質肌理與媒介實驗的交織下，褪去多餘機能，展現創作最純粹的內在品性。",
+  d:"2024 至 2026 年間的海報作品選輯。",
+  e:"Experimental typography, tactile materials and metaphorical tension.",
+  img:["poster-1","poster-2","poster-3","poster-4","poster-5","poster-6","poster-7","poster-8","poster-9"],posters:true},
+ {id:"ugly",cat:"more",zh:"怪美粒 UGLY PRODUCE",en:"醜蔬果改造計畫",yr:"2023",team:"4 人團隊，擔任組長",role:"團隊統籌、概念發想、主視覺設計、動態設計、產品包裝設計",
+  q:"2023 紅點設計大獎｜iF 學生設計獎全球 300 強",
+  d:"全球有大量食物僅因外觀不符合市場標準而遭到浪費。從「醜蔬果」議題出發，以六款外型各異的蔬果發展趣味角色，將原先被視為缺陷的外觀轉化為具有辨識度的視覺特色，並延伸至加工食品包裝與可種植的種子紙包裝。並前往德國柏林參與紅點設計獎頒獎典禮。",
+  e:"Red Dot Award 2023, Brand Design. iF Design Student Award Top 300.",
+  img:["ugly-1"]},
+ {id:"eva",cat:"more",zh:"長榮旅行室內拖鞋",en:"EVA AIR Travel Slippers",yr:"2024",team:"個人創作",role:"概念發想、產品設計、視覺設計、模型製作",
+  q:"第二屆長榮航空 ESG 永續創新設計競賽｜銀獎",
+  d:"以永續環保與材料再利用為核心，將機上回收塑膠瓶製成的毛毯再利用為拖鞋布料，盤網纏繞形成鞋底，綁帶轉化為鞋面與收納結構，讓航空材料擁有第二次生命。獲銀獎及國際機票，前往義大利進行設計與文化參訪。",
+  e:"Silver Award, EVA Air ESG Sustainable Innovation Design Competition.",
+  img:["eva-1"]},
+ {id:"egg",cat:"more",zh:"蛋的三次方 EGG³",en:"模組化充氣攤位系統",yr:"2026",team:"4 人團隊",role:"概念發想、展攤設計、視覺設計、提案簡報與現場發表",
+  q:"大專盃會展設施創意設計競賽｜佳作",
+  d:"以「1+1>2」為概念，整合帳篷組合與客製化充氣技術，提出可靈活變化的模組化充氣戶外展攤系統，可轉換為開放式大攤位、封閉式小攤位及休憩交流區。",
+  e:"Merit Award, modular inflatable booth system.",
+  img:["egg-1"]},
+ {id:"sjz",cat:"more",zh:"石家莊城市旅遊形象",en:"Shijiazhuang City Tourism",yr:"2024",team:"個人創作",role:"概念發想、品牌識別、插畫設計、IP 設計、延伸應用",
+  q:"金犢獎｜第三名",
+  d:"從城市名稱中的「石」提取視覺概念，將石頭的形態轉化為品牌 Logo 與 IP 角色；主視覺以手繪插畫重新描繪石家莊的建築、地標與城市生活，延伸至包裝、印章與飲品應用。",
+  e:"Third Place, Times Young Creative Awards.",
+  img:["sjz-1"]},
+ {id:"su",cat:"more",zh:"蘇老爺手做麥芽糖",en:"大港經典品牌升級提案",yr:"2025",team:"3 人團隊，擔任組長",role:"團隊統籌、插畫設計、概念發想、視覺設計、包裝設計、提案發表",
+  q:"一份甜，如何在不同世代產生不同意義？",
+  d:"以傳承、趣味、想像力三個方向發展「食台」、「拾甜」與「童年遊樂園」三套品牌提案。競賽入圍，設計獲品牌方認可，並在賽後延續成實際合作。",
+  e:"Finalist, Kaohsiung classic brand upgrade competition; continued as a real collaboration.",
+  img:["su-1"]},
+ {id:"cup",cat:"more",zh:"台灣 就・很・美",en:"咖啡杯插畫",yr:"2024",team:"個人創作",role:"概念發想、插畫設計、杯身視覺設計",
+  q:"Hi Café 咖啡杯繪畫比賽 社會組｜最佳設計獎",
+  d:"以臺灣城市與文化景觀為題，將地標、街景與生活意象濃縮於杯身，配合弧形結構發展環繞式構圖。",
+  e:"Best Design Award, Hi Café cup illustration competition.",
+  img:["cup-1"]},
+ {id:"lantern",cat:"more",zh:"媽祖盃 花燈設計",en:"Lantern Illustration",yr:"2025",team:"個人創作",role:"概念發想、插畫設計、花燈視覺設計",
+  q:"第六屆昆山媽祖盃 青年花燈設計比賽｜第三名",
+  d:"以媽祖信仰與民俗文化為核心，運用活潑、密集的插畫語彙重新組合傳統元素，配合花燈的曲面發展環繞式視覺，並前往昆山參與頒獎。",
+  e:"Third Place, Kunshan Mazu Cup lantern design competition.",
+  img:["lantern-1"]},
+];
+const src=n=>`img/${n}.jpg`;
+const pad=n=>String(n).padStart(2,'0');
+// 不規則散布位置（起始欄, 寬度）
+const PLACE=[[1,2],[4,2],[6,1],[2,1],[3,2],[5,2],[1,1],[3,2],[6,1],[1,2],[4,1],[5,2],[2,2],[5,1],[1,1],[3,2],[6,1]];
+const g=document.getElementById('grid'),l=document.getElementById('list');
+let filter='all';
+function render(){
+  const items=W.filter(w=>filter==='all'||w.cat===filter);
+  g.innerHTML='';l.innerHTML='';
+  const wide=!matchMedia('(max-width:900px)').matches;
+  items.forEach((w,i)=>{
+    const n=W.indexOf(w)+1;
+    const b=document.createElement('button');b.className='item';b.type='button';
+    if(wide){const p=PLACE[i%PLACE.length];b.style.gridColumn=`${p[0]} / span ${p[1]}`}
+    b.innerHTML=`<div class="img"><img src="${src(w.img[0])}" alt="${w.zh}" loading="lazy"></div><div class="cap mono"><span>${pad(n)} ${w.zh}</span><span>${w.yr}</span></div>`;
+    b.onclick=()=>openP(w.id);g.appendChild(b);
+    const r=document.createElement('button');r.className='row';r.type='button';
+    r.innerHTML=`<span class="mono">${pad(n)}</span><span class="t">${w.zh}</span><span class="c mono">${w.en}</span><span class="d mono muted">${CAT[w.cat]}</span><span class="mono">${w.yr}</span>`;
+    r.onclick=()=>openP(w.id);l.appendChild(r);
+  });
+}
+matchMedia('(max-width:900px)').addEventListener('change',render);
+// filters
+const fbox=document.getElementById('filters');
+[['all','全部 All'],...Object.entries(CAT)].forEach(([k,t])=>{const b=document.createElement('button');b.textContent=t;b.dataset.k=k;b.setAttribute('aria-pressed',k==='all');b.onclick=()=>setF(k);fbox.appendChild(b)});
+function setF(k){filter=k;fbox.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));render()}
+document.querySelectorAll('.lead button').forEach(b=>b.onclick=()=>{setF(b.dataset.f);document.getElementById('work').scrollIntoView({behavior:'smooth'})});
+// views
+const vg=document.getElementById('v-grid'),vl=document.getElementById('v-list');
+function view(v){g.hidden=v!=='grid';l.hidden=v!=='list';vg.setAttribute('aria-pressed',v==='grid');vl.setAttribute('aria-pressed',v==='list');try{localStorage.setItem('view',v)}catch(e){}}
+vg.onclick=()=>view('grid');vl.onclick=()=>view('list');
+try{const v=localStorage.getItem('view');if(v)view(v)}catch(e){}
+render();
+// strip
+const strip=[...W.slice(0,10).map(w=>[w.id,w.img[0]]),...["poster-1","poster-3","poster-5","poster-7","poster-9"].map(p=>['posters',p]),...W.slice(10).map(w=>[w.id,w.img[0]])];
+['strip','strip2'].forEach((id,k)=>{const t=document.getElementById(id);strip.forEach(([wid,im])=>{const e=document.createElement('img');e.src=src(im);e.alt=k?'':(W.find(w=>w.id===wid).zh);e.onclick=()=>openP(wid);t.appendChild(e)})});
+// panel
+const panel=document.getElementById('panel'),pin=document.getElementById('panel-in');let last=null;
+function openP(id){
+  const i=W.findIndex(w=>w.id===id);if(i<0)return;const w=W[i],nx=W[(i+1)%W.length];
+  last=last||document.activeElement;
+  pin.innerHTML=`<div class="panel-bar mono"><span>${pad(i+1)} / ${pad(W.length)}　${CAT[w.cat]}</span><button type="button" id="p-close">關閉 Close ✕</button></div>
+  <h2 class="p-title" id="p-title">${w.zh}</h2>
+  <div class="p-head">
+    <p class="quote">「${w.q}」</p>
+    <p class="desc">${w.d}</p>
+    <p class="desc en">${w.e}</p>
+    <dl class="mono"><dt>項目</dt><dd>${w.en}</dd><dt>年份</dt><dd>${w.yr}</dd><dt>團隊</dt><dd>${w.team}</dd><dt>負責</dt><dd>${w.role}</dd></dl>
+  </div>
+  <div class="p-imgs${w.posters?' posters':''}">${w.img.map(n=>`<img src="${src(n)}" alt="${w.zh}" loading="lazy">`).join('')}</div>
+  <div class="p-next mono"><span class="muted">下一件 Next</span><button type="button" id="p-next">${nx.zh} →</button></div>`;
+  panel.hidden=false;panel.scrollTop=0;document.body.classList.add('locked');
+  document.getElementById('p-close').onclick=closeP;document.getElementById('p-next').onclick=()=>openP(nx.id);
+  document.getElementById('p-close').focus();
+}
+function closeP(){panel.hidden=true;document.body.classList.remove('locked');if(last){last.focus();last=null}}
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)closeP()});
+const clock=()=>{document.getElementById('clock').textContent=new Date().toLocaleTimeString('zh-TW',{timeZone:'Asia/Taipei',hour:'2-digit',minute:'2-digit',hour12:false})};
+clock();setInterval(clock,30000);
+</script>
+
+</body>
+</html>
