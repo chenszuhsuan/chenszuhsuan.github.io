@@ -96,6 +96,7 @@ img{display:block;max-width:100%}
 
 footer{border-top:1px solid var(--line);padding-block:16px 24px}
 .foot{display:grid;grid-template-columns:auto 1fr 1fr;gap:24px;align-items:end}
+.home-l{color:inherit;text-decoration:none;cursor:pointer;display:block;width:fit-content}.hero .home-l{width:100%}.foot a.mark:hover{color:#000}
 .foot .mark{font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-.04em;line-height:1}
 .foot nav{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px}
 .foot p{margin:0}
@@ -149,6 +150,8 @@ body.locked{overflow:hidden}
 .cursor.link{width:28px;height:28px;margin:-14px 0 0 -14px;background:transparent;border:1px solid var(--fg)}
 .cursor span{opacity:0;transition:opacity .2s}
 .cursor.on span{opacity:1}
+.cursor.on{width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:0;-webkit-mask:url(img/smile.png) center/contain no-repeat;mask:url(img/smile.png) center/contain no-repeat}
+.cursor.on span{opacity:0}
 .ping{position:fixed;z-index:41;pointer-events:none;width:12px;height:12px;margin:-6px 0 0 -6px;border:1px solid var(--fg);border-radius:50%;animation:ping .7s cubic-bezier(.2,.8,.2,1) forwards}
 @keyframes ping{to{width:110px;height:110px;margin:-55px 0 0 -55px;opacity:0}}
 .progress{position:fixed;top:0;left:0;right:0;height:2px;background:var(--fg);z-index:45;transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
@@ -385,7 +388,7 @@ footer.band{border-top:0;padding-block:28px 32px}
 .drawer.open{transform:none;visibility:visible;transition:transform .55s cubic-bezier(.7,0,.2,1);box-shadow:24px 0 60px rgba(0,0,0,.18)}
 .drawer .about{padding:0 clamp(18px,2.4vw,32px) 64px}
 .drawer .about .body{display:block}
-.drawer .about .txt{font-size:clamp(26px,2.6vw,40px)}
+.drawer .about .txt{font-size:clamp(22px,2.2vw,34px)}
 .drawer .facts{grid-template-columns:1fr;gap:14px}
 .drawer .doodles{margin-top:36px}
 .dr-head{position:sticky;top:0;z-index:2;background:var(--red);color:#0a0a0a;margin:0 calc(-1 * clamp(18px,2.4vw,32px)) 28px;padding:14px clamp(18px,2.4vw,32px);display:flex;justify-content:space-between;align-items:center;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
@@ -393,10 +396,19 @@ footer.band{border-top:0;padding-block:28px 32px}
 .dr-x:hover{text-decoration:underline}
 .dr-scrim{position:fixed;inset:0;z-index:140;background:rgba(0,0,0,.28);opacity:0;transition:opacity .4s}
 .dr-scrim.on{opacity:1}
-.dr-tab{all:unset;position:fixed;left:0;top:50%;z-index:130;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;background:#0a0a0a;color:#fff;padding:18px 9px;font-size:12px;letter-spacing:.12em;cursor:pointer;transition:padding .25s}
+.dr-tab{all:unset;position:fixed;left:0;top:50%;z-index:130;transform:translateY(-50%);writing-mode:vertical-rl;text-orientation:upright;background:#0a0a0a;color:#fff;padding:18px 9px;font-size:12px;letter-spacing:.12em;cursor:pointer;transition:padding .25s}
 .dr-tab:hover{padding-left:14px}
+.drawer .about .txt .hello{font-family:"Inter Tight","Noto Sans TC","Helvetica Neue",Arial,sans-serif;font-weight:900;letter-spacing:-.02em;line-height:1.15;color:var(--fg)}
+.drawer .about .txt .office{font-weight:900;letter-spacing:-.03em}
+#dr-tab{font-size:20px;line-height:1;padding:14px 10px}
 .drawer.open~.dr-tab{opacity:0;pointer-events:none}
 @media (max-width:600px){.drawer{width:100vw}}
+
+.p-title{cursor:pointer}
+.p-title:hover{color:var(--red)}
+.p-imgs>img[src$="lookyou-10.webp"]{width:auto;max-width:min(100%,309px);justify-self:center;align-self:center}
+
+.smile-o{display:inline-block;width:.6em;height:.6em;margin-left:.02em;vertical-align:-.01em;background:currentColor;-webkit-mask:url(img/smile.png) center/contain no-repeat;mask:url(img/smile.png) center/contain no-repeat}
 </style>
 
 <div class="band">
@@ -410,7 +422,7 @@ footer.band{border-top:0;padding-block:28px 32px}
 <div class="strip" aria-label="作品縮圖"><div class="strip-track" id="strip"></div><div class="strip-track" id="strip2" aria-hidden="true"></div></div>
 
 <div class="wrap">
-  <section class="hero"><h1 aria-label="Chen Szu-Hsuan"><img class="name-mark" src="img/name-mark.png" alt="" aria-hidden="true"></h1></section>
+  <section class="hero"><h1 aria-label="Chen Szu-Hsuan"><a class="home-l" href="#top" aria-label="回到首頁"><img class="name-mark" src="img/name-mark.png" alt="" aria-hidden="true"></a></h1></section>
   <p class="kicker">EXHIBITION / INSTALLATION / BRAND / POSTER — TAIPEI, TW</p>
 
   <section class="intro">
@@ -484,7 +496,7 @@ footer.band{border-top:0;padding-block:28px 32px}
 <footer class="band">
   <div class="wrap foot mono">
     <div>
-      <div class="mark">Szu-Hsuan</div>
+      <a class="mark home-l" href="#top" aria-label="回到首頁">Szu-Hsuan</a>
       <nav aria-label="頁尾選單"><a href="#work">Work</a><a href="#about">About</a><a href="#cv">CV</a><a href="#contact">Contact</a></nav>
     </div>
     <p>陳思瑄 Chen Szu-Hsuan，國立臺灣藝術大學視覺傳達設計系，從事展覽、空間裝置、品牌與海報設計。</p>
@@ -505,14 +517,14 @@ footer.band{border-top:0;padding-block:28px 32px}
     <div class="dr-head mono"><span>關於 About</span><button type="button" class="dr-x" id="dr-close" aria-label="關閉">關閉 Close ×</button></div>
     <div class="body">
       <div class="txt">
-        <p>你好，我是陳思瑄。</p>
+        <p class="hello">你好，我是陳思瑄。<br><span class="office">design studi㋡</span></p>
       </div>
       <p class="mono muted" style="max-width:60ch;line-height:1.8">陳思瑄，基隆人，我是一位視覺創作者、平面設計師。創作與實踐範疇涵蓋視覺設計、品牌設計、影像創作，以及展覽策劃與設計。擅長從日常生活中觀察地方文化與人的行為，並透過不同媒材進行視覺轉譯。</p>
       <dl class="facts mono" id="contact">
         <div><dt>Email</dt><dd>a0909040221@gmail.com</dd></div>
         <div><dt>Instagram</dt><dd>@2016_4_17_</dd></div>
         <div><dt>Phone</dt><dd>+886 0909040221</dd></div>
-        <div><dt>Skills</dt><dd>Illustrator / Photoshop / After Effects / TouchDesigner</dd></div>
+        <div><dt>Skills</dt><dd>Illustrator / Photoshop</dd></div>
       </dl>
       <div class="doodles" id="doodles">
         <div class="dd-head mono"><span>大家的思瑄</span><span class="muted" id="dd-count"></span></div>
@@ -524,7 +536,7 @@ footer.band{border-top:0;padding-block:28px 32px}
   </section>
 
 </aside>
-<button type="button" class="dr-tab mono" id="dr-tab" aria-controls="drawer" aria-expanded="false">關於 ABOUT</button>
+<button type="button" class="dr-tab mono" id="dr-tab" aria-controls="drawer" aria-expanded="false" aria-label="關於 About" title="關於 About">㋡</button>
 
 <div class="dd-modal" id="dd-modal" hidden role="dialog" aria-modal="true" aria-label="在大頭貼上塗鴉">
   <div class="dd-stage">
@@ -693,7 +705,7 @@ function openP(id,now){
   <div class="p-imgs${w.posters?' posters':''}">${w.img.map((n,i)=>`<img src="${src(n)}" alt="${w.zh}" loading="lazy">`+(w.float&&w.float.after===i+1?`<figure class="p-float" aria-hidden="true"><img src="img/${w.float.img}" alt=""></figure>`:'')+(w.yt&&w.yt.after===i+1?`<figure class="p-yt"><div class="yt-frame"><iframe src="https://www.youtube-nocookie.com/embed/${w.yt.id}?rel=0&modestbranding=1" title="${w.yt.label}" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><figcaption class="mono"><span>${w.yt.label} ${w.yt.en}</span><a href="https://youtu.be/${w.yt.id}" target="_blank" rel="noopener">在 YouTube 觀看 →</a></figcaption></figure>`:'')+(w.smalls&&i===w.img.length-1?`<figure class="p-smalls">${w.smalls.map(n=>`<img src="img/${n}" alt="${w.zh}" loading="lazy">`).join('')}</figure>`:'')+(w.band&&w.band.after===i+1?`<figure class="p-band" aria-hidden="true"><img src="img/${w.band.img}" alt=""></figure>`:'')+(w.corner&&i===w.img.length-1?`<figure class="p-corner" aria-hidden="true"><img src="img/${w.corner}" alt=""></figure>`:'')+(w.reel&&w.reel.after===i+1?`<figure class="p-reel"><div class="reel-v">${w.reel.videos.map(v=>`<video src="img/${v}" autoplay muted loop playsinline preload="metadata"></video>`).join('')}</div><a class="reel-qr mono" href="${w.reel.url}" target="_blank" rel="noopener"><img src="img/${w.reel.qr}" alt="${w.reel.label} QR Code"><span>${w.reel.label}<br>${w.reel.en} →</span></a></figure>`:'')+(w.aux&&w.aux.after===i+1?`<figure class="p-aux"><img class="aux-tag" src="img/${w.aux.tag}" alt="" aria-hidden="true"><a class="aux-qr" href="${w.aux.url}" target="_blank" rel="noopener"><img src="img/${w.aux.qr}" alt="幸運籤詩互動網站 QR Code"></a><figcaption><span class="mono">INTERACTIVE · 蒐集幸運籤詩</span><p>${w.aux.zh}</p><p class="en">${w.aux.en}</p><a class="mono" href="${w.aux.url}" target="_blank" rel="noopener">開啟互動網站 Open →</a></figcaption></figure>`:'')).join('')}</div>
   <div class="p-next mono"><span class="muted">下一件 Next</span><button type="button" id="p-next">${nx.zh} →</button></div>`;
   panel.hidden=false;panel.scrollTop=0;document.body.classList.add('locked');M.openPanel();document.getElementById('cursor').classList.remove('on');
-  document.getElementById('p-close').onclick=closeP;document.getElementById('p-next').onclick=()=>openP(nx.id);
+  document.getElementById('p-close').onclick=closeP;{const pt=document.getElementById('p-title');pt.setAttribute('role','link');pt.tabIndex=0;pt.title='回到首頁 Back to home';pt.onclick=closeP;pt.onkeydown=e=>{if(e.key==='Enter')closeP()}}document.getElementById('p-next').onclick=()=>openP(nx.id);
   document.getElementById('p-close').focus();
 }
 function closeP(){panel.hidden=true;document.body.classList.remove('locked');if(last){last.focus();last=null}}
@@ -898,6 +910,10 @@ b.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';r.setAttri
   addEventListener('keydown',e=>{if(e.key==='Escape'&&d.classList.contains('open')&&document.getElementById('dd-modal').hidden)close()});
   document.addEventListener('click',e=>{const a=e.target.closest('a[href="#about"],a[href="#contact"]');if(!a)return;e.preventDefault();open(a.getAttribute('href')==='#contact'?'contact':'about')},true);
 })();
+document.addEventListener('click',e=>{const a=e.target.closest('a[href="#top"]');if(!a)return;e.preventDefault();
+  const pn=document.getElementById('panel');if(pn&&!pn.hidden&&typeof closeP==='function')closeP();
+  const dr=document.getElementById('drawer');if(dr&&dr.classList.contains('open'))document.getElementById('dr-close').click();
+  scrollTo({top:0,behavior:'smooth'});if(location.hash)history.replaceState(null,'',location.pathname+location.search)});
 </script>
 
 </body>
