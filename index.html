@@ -232,13 +232,13 @@ footer.band{border-top:0;padding-block:28px 32px}
 @media (max-width:600px){.p-sub{margin-left:0}}
 .wipe{position:fixed;inset:0;z-index:35;background:var(--red);color:#0a0a0a;pointer-events:none;opacity:0;transition:opacity .25s;font-family:var(--sans);text-transform:uppercase}
 .wipe.in{opacity:1}
-.wipe.out{opacity:0;transition:opacity .7s ease}
-.wb{position:absolute;background:#e2e2e2;transform:scaleX(0);transform-origin:0 50%;transition:transform .55s cubic-bezier(.7,0,.2,1);display:flex;justify-content:space-between;align-items:flex-end;padding:8px 12px;font-size:clamp(16px,2vw,28px);letter-spacing:-.01em}
+.wipe.out{opacity:0;transition:opacity .55s ease}
+.wb{position:absolute;background:#e2e2e2;transform:scaleX(0);transform-origin:0 50%;transition:transform .5s cubic-bezier(.7,0,.2,1);display:flex;justify-content:space-between;align-items:flex-end;padding:8px 12px;font-size:clamp(16px,2vw,28px);letter-spacing:-.01em}
 .wipe.in .wb{transform:scaleX(1)}
-.wb1{left:max(16px,env(safe-area-inset-left,0px));top:30%;width:55%;height:18%;transition-delay:.05s}
+.wb1{left:max(16px,env(safe-area-inset-left,0px));top:30%;width:55%;height:18%;transition-delay:.04s}
 .wb2{right:max(16px,env(safe-area-inset-right,0px));top:24%;width:40%;height:auto;align-items:flex-start;gap:24px;transition-delay:0s}
-.wb3{right:max(16px,env(safe-area-inset-right,0px));bottom:6%;width:52%;height:32%;transition-delay:.12s}
-.wb span{opacity:0;transition:opacity .2s .4s}
+.wb3{right:max(16px,env(safe-area-inset-right,0px));bottom:6%;width:52%;height:32%;transition-delay:.1s}
+.wb span{opacity:0;transition:opacity .2s .35s}
 .wipe.in .wb span{opacity:1}
 @media (max-width:600px){.wb1{width:80%}.wb2{width:70%}.wb3{width:80%}}
 
@@ -634,12 +634,7 @@ const W=[
   q:"一份甜，如何在不同世代產生不同意義？",
   d:"以傳承、趣味、想像力三個方向發展「食台」、「拾甜」與「童年遊樂園」三套品牌提案。競賽入圍，設計獲品牌方認可，並在賽後延續成實際合作。",
   e:"Finalist, Kaohsiung classic brand upgrade competition; continued as a real collaboration.",
-  img:["su-1.webp","su-2.webp"],smalls:["su-3.webp","su-4.webp","su-5.webp"]},
- {id:"lantern",cat:"more",zh:"媽祖盃 花燈設計",en:"Lantern Illustration",yr:"2025",team:"個人創作",role:"概念發想、插畫設計、花燈視覺設計",
-  q:"第六屆昆山媽祖盃 青年花燈設計比賽｜第三名",
-  d:"以媽祖信仰與民俗文化為核心，運用活潑、密集的插畫語彙重新組合傳統元素，配合花燈的曲面發展環繞式視覺，並前往昆山參與頒獎。",
-  e:"Third Place, Kunshan Mazu Cup lantern design competition.",
-  img:["lantern-1"]},
+  img:["su-1.webp","su-2.webp"],smalls:["su-3.webp","su-4.webp","su-5.webp"]}
 ];
 const src=n=>/\./.test(n)?`img/${n}`:`img/${n}.jpg`;
 const pad=n=>String(n).padStart(2,'0');
@@ -688,7 +683,7 @@ function wipe(w,done){
   el.innerHTML=`<div class="wb wb1"><span>${w.zh}</span></div><div class="wb wb2"><span>${w.en}</span><span>${w.yr}</span></div><div class="wb wb3"><span>${CAT[w.cat]}</span></div>`;
   document.body.appendChild(el);
   requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('in')));
-  setTimeout(()=>{done();el.classList.add('out');setTimeout(()=>{el.remove();wipeBusy=false},720)},1700);
+  setTimeout(()=>{done();el.classList.add('out');setTimeout(()=>{el.remove();wipeBusy=false},570)},1250);
 }
 function openP(id,now){
   if(!now&&!wipeBusy&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const w0=W.find(w=>w.id===id);if(w0){wipe(w0,()=>openP(id,true));return}}
