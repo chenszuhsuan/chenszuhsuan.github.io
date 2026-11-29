@@ -359,28 +359,30 @@ footer.band{border-top:0;padding-block:28px 32px}
 .dd-card svg path,.dd-big svg path{fill:none;stroke:#ff0000;stroke-linecap:round;stroke-linejoin:round}
 .dd-card time{position:absolute;left:4px;bottom:3px;font:10px/1 var(--mono,monospace);color:#fff;mix-blend-mode:difference}
 .dd-status{font-size:12px;margin-top:10px}
-.dd-modal{position:fixed;inset:0;z-index:200;background:rgba(10,10,10,.82);display:grid;place-items:center;padding:16px}
+#dd-photo{transition:opacity .45s,filter .45s}.melt #dd-photo{opacity:0;filter:blur(12px)}
+.dd-modal{position:fixed;inset:0;z-index:200;background:rgba(10,10,10,.97);display:grid;place-items:center;padding:16px}
 .dd-modal[hidden]{display:none}
-.dd-stage{width:min(92vw,520px);display:flex;flex-direction:column;gap:12px}
-.dd-canvas-wrap{position:relative;aspect-ratio:4/5;width:min(100%,calc((100vh - 170px) * .8));margin:0 auto;background:#e2e2e2;touch-action:none}
+.dd-stage{width:min(94vw,560px);display:flex;flex-direction:column;gap:12px}
+.dd-canvas-wrap{position:relative;aspect-ratio:4/5;width:min(100%,calc((100vh - 230px) * .8));margin:0 auto;background:#e2e2e2;touch-action:none}
 .dd-canvas-wrap img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);display:block;user-select:none}
 .dd-canvas-wrap canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:none}
-.dd-big{width:min(100%,calc((100vh - 170px) * .8));margin:0 auto;position:relative;aspect-ratio:4/5}
+.dd-big{width:min(100%,calc((100vh - 230px) * .8));margin:0 auto;position:relative;aspect-ratio:4/5}
 .dd-big img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05)}
 .dd-big svg{position:absolute;inset:0;width:100%;height:100%}
-.dd-bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;color:#f2f2f0;font-size:12px}
-.dd-btns{display:flex;gap:14px;flex-wrap:wrap}
-.dd-bar button{all:unset;cursor:pointer;color:#f2f2f0}
-.dd-bar button:hover{color:#ff0000}
-.dd-bar .dd-send{color:#ff0000;font-weight:700}
-.dd-bar button[disabled]{opacity:.35;cursor:default}
-.dd-msg{color:#f2f2f0;font-size:12px;min-height:1.2em;margin:0}
 
 .dd-canvas-wrap .dd-photo{filter:grayscale(1) contrast(1.05);cursor:default}
-.dd-tools{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
-.dd-tools .dd-tip{opacity:.55}
-.dd-bar button[aria-pressed="true"]{color:#ff0000;text-decoration:underline;text-underline-offset:3px}
 .dd-canvas-wrap.liq canvas#dd-canvas{cursor:grab}
+.dd-bar{display:flex;flex-direction:column;align-items:stretch;gap:10px;color:#f2f2f0;font-size:13px}
+.dd-btns,.dd-tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.dd-bar button{all:unset;box-sizing:border-box;cursor:pointer;font-family:"Inter Tight","Noto Sans TC","Helvetica Neue",Arial,sans-serif;font-size:13px;font-weight:600;letter-spacing:.01em;line-height:1;padding:10px 15px;border-radius:0;background:#262626;color:#f2f2f0;border:1px solid #3a3a3a;transition:background .15s,color .15s,border-color .15s}
+.dd-bar button:hover{background:#3a3a3a}
+.dd-bar button:focus-visible{outline:2px solid #ff0000;outline-offset:2px}
+.dd-bar button[aria-pressed="true"]{background:#ff0000;border-color:#ff0000;color:#0a0a0a}
+.dd-bar .dd-send{background:#ff0000;border-color:#ff0000;color:#0a0a0a;font-weight:800}
+.dd-bar .dd-send:hover{background:#fff;border-color:#fff;color:#0a0a0a}
+.dd-bar button[disabled]{opacity:.35;cursor:default;background:#262626;color:#f2f2f0;border-color:#3a3a3a}
+.dd-msg{color:#f2f2f0;font-size:13px;min-height:1.2em;margin:0;text-align:center}
+.dd-canvas-wrap.stamp canvas#dd-canvas{cursor:copy}
 .dd-card canvas,.dd-big canvas{position:absolute;inset:0;width:100%;height:100%;filter:grayscale(1) contrast(1.05)}
 
 .drawer{position:fixed;top:0;left:0;bottom:0;width:min(100vw,max(380px,33.333vw));z-index:150;background:var(--bg);color:var(--fg);border-right:1px solid var(--line);
@@ -542,8 +544,8 @@ footer.band{border-top:0;padding-block:28px 32px}
   <div class="dd-stage">
     <div class="dd-canvas-wrap"><canvas id="dd-photo" class="dd-photo"></canvas><canvas id="dd-canvas"></canvas></div>
     <div class="dd-bar mono">
-      <span class="dd-tools" role="group" aria-label="工具"><button type="button" id="dd-t-pen" aria-pressed="true">畫筆 Pen</button><button type="button" id="dd-t-liq" aria-pressed="false">液化 Liquify</button><span class="dd-tip">Ctrl / ⌘ + Z 復原</span></span>
-      <span class="dd-btns"><button type="button" id="dd-undo">復原 Undo</button><button type="button" id="dd-redo">重做 Redo</button><button type="button" id="dd-clear">清除 Clear</button><button type="button" id="dd-close">關閉 Close</button><button type="button" id="dd-send" class="dd-send">送出 Send →</button></span>
+      <span class="dd-tools" role="group" aria-label="工具"><button type="button" id="dd-t-pen" aria-pressed="true">畫筆 Pen</button><button type="button" id="dd-t-liq" aria-pressed="false">液化 Liquify</button><button type="button" id="dd-t-stamp" aria-pressed="false">㋡ 蓋章 Stamp</button></span>
+      <span class="dd-btns" role="group" aria-label="動作"><button type="button" id="dd-undo" title="Ctrl / ⌘ + Z">復原 Undo</button><button type="button" id="dd-redo" title="Ctrl / ⌘ + Shift + Z">重做 Redo</button><button type="button" id="dd-clear">清除 Clear</button><button type="button" id="dd-close">關閉 Close</button><button type="button" id="dd-send" class="dd-send">送出 Send →</button></span>
     </div>
     <p class="mono dd-msg" id="dd-msg" aria-live="polite"></p>
   </div>
@@ -798,7 +800,7 @@ b.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';r.setAttri
   const wrap=cv.parentElement,msg=document.getElementById('dd-msg');
   const grid=document.getElementById('dd-grid'),status=document.getElementById('dd-status'),count=document.getElementById('dd-count');
   const sendBtn=document.getElementById('dd-send'),undoBtn=document.getElementById('dd-undo'),redoBtn=document.getElementById('dd-redo');
-  const penBtn=document.getElementById('dd-t-pen'),liqBtn=document.getElementById('dd-t-liq');
+  const penBtn=document.getElementById('dd-t-pen'),liqBtn=document.getElementById('dd-t-liq'),stBtn=document.getElementById('dd-t-stamp');
   const W=800,H=1000,PW=480,PH=600,RAD=110;
   let acts=[],redo=[],cur=null,db=null,uid=null,mode='draw',tool='pen',sending=false;
   const lw=()=>Math.max(3,W*0.008);
@@ -828,28 +830,41 @@ b.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';r.setAttri
   const paintPhoto=()=>{pc.width=PW;pc.height=PH;pctx.putImageData(new ImageData(new Uint8ClampedArray(photoPx||baseData.data),PW,PH),0,0)};
   const fit=()=>{const r=wrap.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);draw()};
   const draw=()=>{ctx.clearRect(0,0,cv.width,cv.height);const sx=cv.width/W,sy=cv.height/H;ctx.strokeStyle='#ff0000';ctx.lineCap=ctx.lineJoin='round';ctx.lineWidth=lw()*sx;
-    acts.forEach(a=>{if(a.k!=='d'||!a.pts.length)return;const st=a.pts;ctx.beginPath();ctx.moveTo(st[0][0]*sx,st[0][1]*sy);if(st.length===1)ctx.lineTo(st[0][0]*sx+.1,st[0][1]*sy);st.forEach(([x,y])=>ctx.lineTo(x*sx,y*sy));ctx.stroke()});
+    acts.forEach(a=>{if(a.k!=='d')return;(a.s||[a.pts]).forEach(st=>{if(!st.length)return;ctx.beginPath();ctx.moveTo(st[0][0]*sx,st[0][1]*sy);if(st.length===1)ctx.lineTo(st[0][0]*sx+.1,st[0][1]*sy);st.forEach(([x,y])=>ctx.lineTo(x*sx,y*sy));ctx.stroke()})});
+    if(tool==='stamp'&&hover){ctx.strokeStyle='rgba(255,0,0,.4)';ctx.lineWidth=1.5*(devicePixelRatio||1);ctx.beginPath();ctx.ellipse(hover[0]*sx,hover[1]*sy,SR*sx,SR*sy,0,0,Math.PI*2);ctx.stroke()}
     if(tool==='liq'&&hover){ctx.strokeStyle='rgba(255,0,0,.55)';ctx.lineWidth=1.5*(devicePixelRatio||1);ctx.beginPath();ctx.ellipse(hover[0]*sx,hover[1]*sy,RAD*sx,RAD*sy,0,0,Math.PI*2);ctx.stroke()}};
   let hover=null;
+  const SR=62;const stampAt=(cx,cy)=>{const P=(x,y)=>[Math.round(cx+x*SR),Math.round(cy+y*SR)],st=[];
+    const c=[];for(let i=0;i<=28;i++){const a=i/28*Math.PI*2-Math.PI/2;c.push(P(Math.cos(a),Math.sin(a)))}st.push(c);
+    st.push([P(-.5,-.3),P(-.36,-.04)]);st.push([P(-.16,-.38),P(-.04,-.14)]);
+    const q=[];for(let i=0;i<=10;i++){const t=i/10,u=1-t;q.push(P(u*u*.44+2*u*t*.34+t*t*-.3,u*u*-.4+2*u*t*.28+t*t*.52))}st.push(q);
+    return{k:'d',s:st}};
   const pos=e=>{const r=cv.getBoundingClientRect();return[Math.round((e.clientX-r.left)/r.width*W),Math.round((e.clientY-r.top)/r.height*H)]};
-  cv.addEventListener('pointerdown',e=>{if(mode!=='draw')return;cv.setPointerCapture(e.pointerId);const p=pos(e);cur={k:tool==='liq'?'w':'d',pts:[p]};acts.push(cur);redo=[];hover=p;draw();e.preventDefault()});
-  cv.addEventListener('pointermove',e=>{const p=pos(e);hover=p;if(!cur){if(tool==='liq')draw();return}
+  cv.addEventListener('pointerdown',e=>{if(mode!=='draw')return;if(tool==='stamp'){const p=pos(e);acts.push(stampAt(p[0],p[1]));redo=[];draw();upd();e.preventDefault();return}cv.setPointerCapture(e.pointerId);const p=pos(e);cur={k:tool==='liq'?'w':'d',pts:[p]};acts.push(cur);redo=[];hover=p;draw();e.preventDefault()});
+  cv.addEventListener('pointermove',e=>{const p=pos(e);hover=p;if(!cur){if(tool!=='pen')draw();return}
     const l=cur.pts[cur.pts.length-1];if(Math.hypot(p[0]-l[0],p[1]-l[1])<(cur.k==='w'?6:3))return;cur.pts.push(p);
     if(cur.k==='w'&&photoPx){photoPx=warpStep(photoPx,PW,PH,l[0]*PW/W,l[1]*PH/H,p[0]*PW/W,p[1]*PH/H,RAD*PW/W);paintPhoto()}draw()});
   cv.addEventListener('pointerleave',()=>{hover=null;if(!cur)draw()});
-  const up=()=>{if(cur&&cur.k==='w'&&cur.pts.length<2){acts.pop()}cur=null;upd()};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
-  const ser=k=>acts.filter(a=>a.k===k).map(a=>'M'+a.pts.map(p=>p.join(' ')).join('L')).join('');
+  const sharp=px=>{let s=0,n=0;for(let y=2;y<PH-2;y+=2)for(let x=2;x<PW-2;x+=2){const o=(y*PW+x)*4,g=px[o+1],l=4*g-px[o-3]-px[o+5]-px[o-PW*4+1]-px[o+PW*4+1];s+=l*l;n++}return s/n};
+  let baseSharp=0;window.__ddSharp=()=>photoPx&&baseSharp?sharp(photoPx)/baseSharp:1;
+  const melt=()=>{if(!photoPx||!baseData)return;if(!baseSharp)baseSharp=sharp(baseData.data);if(sharp(photoPx)/baseSharp>MELT)return;
+    acts=acts.filter(a=>a.k!=='w');redo=[];wrap.classList.add('melt');msg.textContent='臉糊掉了，重新來過 ㋡ Melted, starting over.';
+    setTimeout(()=>{rebuildPhoto();draw();upd();wrap.classList.remove('melt')},450);setTimeout(()=>{if(/Melted/.test(msg.textContent))msg.textContent=''},2600)};
+  const MELT=.5;
+  const up=()=>{const w=cur&&cur.k==='w';if(w&&cur.pts.length<2){acts.pop()}cur=null;upd();if(w)melt()};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+  const ser=k=>acts.filter(a=>a.k===k).flatMap(a=>a.s||[a.pts]).map(st=>'M'+st.map(p=>p.join(' ')).join('L')).join('');
   const upd=()=>{sendBtn.disabled=!acts.length||sending||!db;undoBtn.disabled=!acts.length;redoBtn.disabled=!redo.length};
   const doUndo=()=>{if(cur||!acts.length)return;const a=acts.pop();redo.push(a);if(a.k==='w')rebuildPhoto();draw();upd()};
   const doRedo=()=>{if(cur||!redo.length)return;const a=redo.pop();acts.push(a);if(a.k==='w')rebuildPhoto();draw();upd()};
-  const setTool=t=>{tool=t;penBtn.setAttribute('aria-pressed',t==='pen');liqBtn.setAttribute('aria-pressed',t==='liq');wrap.classList.toggle('liq',t==='liq');draw()};
-  penBtn.onclick=()=>setTool('pen');liqBtn.onclick=()=>setTool('liq');
+  const setTool=t=>{tool=t;penBtn.setAttribute('aria-pressed',t==='pen');liqBtn.setAttribute('aria-pressed',t==='liq');stBtn.setAttribute('aria-pressed',t==='stamp');wrap.classList.toggle('liq',t==='liq');wrap.classList.toggle('stamp',t==='stamp');draw()};
+  penBtn.onclick=()=>setTool('pen');liqBtn.onclick=()=>setTool('liq');stBtn.onclick=()=>setTool('stamp');
   const big=modal.querySelector('.dd-stage'),edits=()=>[...big.querySelectorAll('.dd-tools,#dd-undo,#dd-redo,#dd-clear,#dd-send')];
   const open=async()=>{mode='draw';acts=[];redo=[];modal.hidden=false;document.body.classList.add('locked');
     wrap.style.display='';edits().forEach(b=>b.style.display='');big.querySelector('.dd-big')?.remove();setTool('pen');
     msg.textContent=db?'':'這裡無法連線到塗鴉牆，畫好的塗鴉不會被存起來。Saving is unavailable here.';
     await ready;rebuildPhoto();if(!baseData)liqBtn.disabled=true;requestAnimationFrame(fit);upd()};
   const close=()=>{modal.hidden=true;document.body.classList.remove('locked');cur=null};
+  const toWall=()=>{close();window.__openAbout&&window.__openAbout('doodles')};
   let lastTap=0;
   pt.addEventListener('dblclick',e=>{e.preventDefault();open()});
   pt.addEventListener('pointerup',e=>{if(e.pointerType!=='touch')return;const n=Date.now();if(n-lastTap<320){open();lastTap=0}else lastTap=n});
@@ -880,15 +895,22 @@ b.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';r.setAttri
   const MAXP=60000,OK=/^[ML0-9 \-]*$/;
   sendBtn.onclick=async()=>{if(!db||!uid||!acts.length||sending)return;const d=ser('d'),w=ser('w');if(d.length+w.length>MAXP){msg.textContent='內容太多了，請少畫一點再送出。Too much to save.';return}
     sending=true;upd();msg.textContent='送出中… Sending…';
+    if(db===FB){try{const r=await fetch(FB_URL+'?key='+FB_KEY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{p:{stringValue:d},w:{stringValue:w},t:{timestampValue:new Date().toISOString()}}})});
+        if(!r.ok)throw new Error(r.status);acts=[];redo=[];rebuildPhoto();draw();msg.textContent='已送出，謝謝你的塗鴉！Saved to the wall.';fbLoad();setTimeout(toWall,900)}
+      catch(e){msg.textContent='送出失敗，請稍後再試。Couldn\'t save, try again later.'}finally{sending=false;upd()}return}
     try{const ref=db.doc('doodles/'+uid);const snap=await ref.get();let list=(snap.exists&&Array.isArray(snap.data().items))?snap.data().items.map(x=>({p:x.p||'',w:x.w||'',t:x.t})):[];
       list.push({p:d,w,t:Date.now()});let size=JSON.stringify(list).length;while(list.length>1&&(list.length>20||size>200000)){list.shift();size=JSON.stringify(list).length}
-      await ref.set({items:list,uid});acts=[];redo=[];rebuildPhoto();draw();msg.textContent='已送出，謝謝你的塗鴉！Saved to the wall.';setTimeout(close,900)}
+      await ref.set({items:list,uid});acts=[];redo=[];rebuildPhoto();draw();msg.textContent='已送出，謝謝你的塗鴉！Saved to the wall.';setTimeout(toWall,900)}
     catch(e){msg.textContent=(e&&(e.code==='permission_denied'||e.code==='not_granted'))?'你目前沒有存入塗鴉牆的權限。You can\'t save here.':(e&&e.code==='quota_exceeded')?'塗鴉牆已經滿了。The wall is full.':'送出失敗，請稍後再試。Couldn\'t save, try again later.'}
     finally{sending=false;upd()}};
   status.textContent='塗鴉牆載入中… Loading…';
   const unavailable=()=>{if(!db){status.textContent='這個頁面無法連線到塗鴉牆。The doodle wall is unavailable here.'}};
+  const FB={},FB_KEY='AIzaSyBIuypeczvAZwIIkxEhLgz3HUEk86sizsc',FB_URL='https://firestore.googleapis.com/v1/projects/szuhsuan-40c57/databases/(default)/documents/doodles';
+  const fbLoad=async()=>{try{const r=await fetch(FB_URL+'?pageSize=240&orderBy=t%20desc&key='+FB_KEY);if(!r.ok)throw 0;const j=await r.json();
+      items=(j.documents||[]).map(x=>{const f=x.fields||{};return{p:(f.p&&f.p.stringValue)||'',w:(f.w&&f.w.stringValue)||'',t:Date.parse((f.t&&f.t.timestampValue)||x.createTime)||0}}).filter(i=>i.p&&OK.test(i.p)&&OK.test(i.w));render()}
+    catch(e){if(!items.length)status.textContent='塗鴉牆無法載入。Couldn\'t load the wall.'}};
   (async()=>{try{
-    if(!window.claude||!claude.use){unavailable();return}
+    if(!window.claude||!claude.use){db=FB;uid='web';upd();fbLoad();setInterval(()=>{if(!document.hidden)fbLoad()},60000);return}
     const [d,u]=await Promise.all([claude.use('db'),claude.use('user')]);
     if(!d||!u){unavailable();return}
     uid=await u.id();if(!uid){unavailable();return}
@@ -903,10 +925,10 @@ b.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';r.setAttri
 // ===== 側邊拉條 About drawer =====
 (()=>{const d=document.getElementById('drawer'),sc=document.getElementById('dr-scrim'),tab=document.getElementById('dr-tab');if(!d)return;let last=null;
   const open=(target)=>{last=document.activeElement;d.classList.add('open');d.setAttribute('aria-hidden','false');tab.setAttribute('aria-expanded','true');sc.hidden=false;requestAnimationFrame(()=>sc.classList.add('on'));
-    if(target==='contact'){const c=document.getElementById('contact');setTimeout(()=>c&&c.scrollIntoView({behavior:'smooth',block:'center'}),350)}else d.scrollTop=0;
+    if(target==='contact'||target==='doodles'){const c=document.getElementById(target);setTimeout(()=>c&&c.scrollIntoView({behavior:'smooth',block:target==='doodles'?'start':'center'}),350)}else d.scrollTop=0;
     setTimeout(()=>document.getElementById('dr-close').focus({preventScroll:true}),300)};
   const close=()=>{d.classList.remove('open');d.setAttribute('aria-hidden','true');tab.setAttribute('aria-expanded','false');sc.classList.remove('on');setTimeout(()=>{if(!d.classList.contains('open'))sc.hidden=true},400);last&&last.focus&&last.focus({preventScroll:true})};
-  tab.onclick=()=>open();document.getElementById('dr-close').onclick=close;sc.onclick=close;
+  tab.onclick=()=>open();window.__openAbout=open;document.getElementById('dr-close').onclick=close;sc.onclick=close;
   addEventListener('keydown',e=>{if(e.key==='Escape'&&d.classList.contains('open')&&document.getElementById('dd-modal').hidden)close()});
   document.addEventListener('click',e=>{const a=e.target.closest('a[href="#about"],a[href="#contact"]');if(!a)return;e.preventDefault();open(a.getAttribute('href')==='#contact'?'contact':'about')},true);
 })();
