@@ -425,10 +425,19 @@ footer.band{border-top:0;padding-block:28px 32px}
 :root[data-theme="light"] .band .name-mark{filter:brightness(0) saturate(100%) invert(14%) sepia(98%) saturate(7470%) hue-rotate(2deg) brightness(104%) contrast(118%)}
 :root[data-theme="light"] .band ::selection{background:#ff0000;color:#e2e2e2}
 @media (prefers-color-scheme: light){:root:not([data-theme="dark"]) .band{background:#e2e2e2;color:#ff0000;--ink:#ff0000;--fg:#ff0000;--line:rgba(255,0,0,.3);--muted:rgba(255,0,0,.6);--tile:rgba(255,0,0,.08)}:root:not([data-theme="dark"]) .band .name-mark{filter:brightness(0) saturate(100%) invert(14%) sepia(98%) saturate(7470%) hue-rotate(2deg) brightness(104%) contrast(118%)}}
-/* 我關注…：一到兩行、字壓扁 */
-.intro .lead{grid-column:1/-1;line-height:1.08;text-wrap:balance}
-.intro .lead .sc{scale:1 .78}
-@media (min-width:901px){.portrait.float{width:clamp(120px,13vw,210px)}.intro .lead-en{min-height:calc(clamp(120px,13vw,210px) * 1.25)}}
+/* 我關注…：一到兩行 */
+.intro .lead{grid-column:1/-1;line-height:1.3;text-wrap:balance}
+/* 作品編號常駐 */
+.item .cap{opacity:1}
+.item .cap .nm{opacity:0;transition:opacity .25s}
+.item:hover .cap .nm,.item:focus-visible .cap .nm{opacity:1}
+@media (hover:none){.item .cap .nm{opacity:1}}
+.item .cap .num{font-weight:400;font-size:20px;line-height:1;margin-right:.4em;vertical-align:-3px;font-family:"Noto Sans TC","Segoe UI Symbol",sans-serif}
+.grid .item:hover .cap .num{color:var(--red)}
+/* 頭貼彩色 */
+.intro .lead-en{grid-column:1/-1;max-width:none;text-wrap:wrap;text-align:justify;text-align-last:left}
+.intro .lead{text-wrap:wrap;text-align:justify;text-align-last:left;margin-top:clamp(60px,11vw,200px)}
+@media (min-width:901px){.portrait.float{width:clamp(120px,13vw,210px)}.intro .lead{margin-top:calc(clamp(120px,13vw,210px) * 1.25 - 10px)}}
 .p-title{cursor:pointer}
 .p-title:hover{color:var(--red)}
 .p-imgs>img[src$="lookyou-10.webp"]{width:auto;max-width:min(100%,309px);justify-self:center;align-self:center}
@@ -669,11 +678,12 @@ function render(){
   const items=W.filter(w=>filter==='all'||w.cat===filter);
   g.innerHTML='';l.innerHTML='';
   const wide=!matchMedia('(max-width:900px)').matches;
+  const circ=n=>n<=10?String.fromCharCode(0x2775+n):n<=20?String.fromCharCode(0x24EA+n-10):String(n);
   items.forEach((w,i)=>{
     const n=W.indexOf(w)+1;
     const b=document.createElement('button');b.className='item';b.type='button';
     if(wide){const p=PLACE[i%PLACE.length];b.style.gridColumn=`${p[0]} / span ${p[1]}`}
-    b.innerHTML=`<div class="img"><img src="${src(w.img[0])}" alt="${w.zh}" loading="lazy"></div><div class="cap mono"><span>${pad(n)} ${w.zh}</span><span>${w.yr}</span></div>`;
+    b.innerHTML=`<div class="img"><img src="${src(w.img[0])}" alt="${w.zh}" loading="lazy"></div><div class="cap mono"><span><b class="num" aria-hidden="true">㋡</b><span class="nm">${pad(n)} ${w.zh}</span></span><span class="nm">${w.yr}</span></div>`;
     b.onclick=()=>openP(w.id);g.appendChild(b);
     const r=document.createElement('button');r.className='row';r.type='button';
     r.innerHTML=`<span class="mono">${pad(n)}</span><span class="t">${w.zh}</span><span class="c mono">${w.en}</span><span class="d mono muted">${CAT[w.cat]}</span><span class="mono">${w.yr}</span>`;
@@ -785,7 +795,7 @@ clock();setInterval(clock,1000);
     el.style.left=x+'px';el.style.top=y+'px';el.style.right='auto'});
   const end=e=>{if(e.pointerId!==id)return;id=null;el.classList.remove('dragging')};
   let moved=false;el.addEventListener('pointerdown',()=>moved=true);const en=box.querySelector('.lead-en');
-  const place=()=>{if(moved||!en||innerWidth<=900){if(!moved){el.style.top='';el.style.left=''}return}el.style.top=en.offsetTop+'px';el.style.left=Math.min(box.clientWidth-el.offsetWidth,Math.max(box.clientWidth*.58,en.offsetLeft+en.offsetWidth+24))+'px'};place();addEventListener('resize',place);addEventListener('load',place);document.fonts&&document.fonts.ready.then(place);
+  const place=()=>{if(moved||!en||innerWidth<=900){if(!moved){el.style.top='';el.style.left=''}return}const ld=box.querySelector('.lead');el.style.top=Math.max(0,(ld?ld.offsetTop:en.offsetTop)-el.offsetHeight-20)+'px';el.style.left=(box.clientWidth-el.offsetWidth)+'px'};place();el.addEventListener('load',place);addEventListener('resize',place);addEventListener('load',place);document.fonts&&document.fonts.ready.then(place);
   el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
 })();
 
@@ -796,6 +806,10 @@ clock();setInterval(clock,1000);
   const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(tok=>{if(!tok)return;if(/^\s+$/.test(tok)){f.appendChild(document.createTextNode(tok));return}const isLatin=/^[\x00-\x7F]+$/.test(tok);const box=isLatin?document.createElement('span'):f;if(isLatin){box.style.whiteSpace='nowrap';f.appendChild(box)}[...tok].forEach(ch=>{const s=document.createElement('span');s.className='sc';s.textContent=ch;const prev=box.lastChild;if(!isLatin&&/[，。、；：！？》」）]/.test(ch)&&prev&&prev.nodeType===1){let w=prev;if(!prev.classList.contains('nb')){w=document.createElement('span');w.className='nb';w.style.whiteSpace='nowrap';box.replaceChild(w,prev);w.appendChild(prev)}w.appendChild(s)}else box.appendChild(s)})});c.replaceWith(f)}else walk(c)})};
   leads.forEach(walk);
   const chars=leads.flatMap(l=>[...l.querySelectorAll('.sc')]);
+  const just=()=>{const l=leads[0],cs=[...l.querySelectorAll('.sc')];cs.forEach(c=>c.style.marginRight='');if(innerWidth<=900)return;
+    const W0=l.getBoundingClientRect(),rows=[];cs.forEach(c=>{const t=c.offsetTop;let r=rows.find(r=>Math.abs(r.t-t)<4);if(!r){r={t,c:[]};rows.push(r)}r.c.push(c)});
+    rows.slice(0,-1).forEach(r=>{const last=r.c[r.c.length-1],gap=W0.right-last.getBoundingClientRect().right;if(gap>0&&gap<W0.width*.25&&r.c.length>1){const e=gap/(r.c.length-1);r.c.slice(0,-1).forEach(c=>c.style.marginRight=e+'px')}})};
+  just();addEventListener('resize',just);document.fonts&&document.fonts.ready.then(just);addEventListener('load',just);
   const fly=(el)=>{if(el._t)return;const dx=(Math.random()-.5)*260,dy=80+Math.random()*(innerHeight*.5),rot=(Math.random()-.5)*90;
     el.classList.add('out');el.style.transform=`translate(${dx}px,${dy}px) rotate(${rot}deg)`;
     el._t=setTimeout(()=>{el.classList.remove('out');el.style.transform='';setTimeout(()=>el._t=null,1100)},2200+Math.random()*1800)};
