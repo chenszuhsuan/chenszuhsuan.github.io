@@ -923,8 +923,8 @@ b.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';r.setAttri
   const parse=str=>(str||'').split('M').filter(Boolean).map(seg=>seg.split('L').map(q=>q.trim().split(/\s+/).map(Number)).filter(q=>q.length===2&&q.every(Number.isFinite)));
   const svgFor=(d)=>{const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('preserveAspectRatio','none');
     const path=document.createElementNS(ns,'path');path.setAttribute('d',d||'');path.setAttribute('stroke-width',lw());svg.appendChild(path);return svg};
-  const photoFor=(it,w,h)=>{if(!it.w||!baseData){const im=document.createElement('img');im.src='img/portrait.jpg';im.alt='';im.loading='lazy';return im}
-    const c=document.createElement('canvas');c.width=w;c.height=h;ready.then(()=>{const px=applyWarps(scaleBase(w,h),w,h,parse(it.w));c.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(px),w,h),0,0)});return c};
+  const photoFor=(it,w,h)=>{if(!it.w){const im=document.createElement('img');im.src='img/portrait.jpg';im.alt='';im.loading='lazy';return im}
+    const c=document.createElement('canvas');c.width=w;c.height=h;ready.then(()=>{if(!baseData){c.getContext('2d').drawImage(base,0,0,w,h);return}const px=applyWarps(scaleBase(w,h),w,h,parse(it.w));c.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(px),w,h),0,0)});return c};
   const view=async(it)=>{await open();mode='view';wrap.style.display='none';edits().forEach(b=>b.style.display='none');
     const b=document.createElement('div');b.className='dd-big';b.append(photoFor(it,PW,PH),svgFor(it.p));big.prepend(b);
     msg.textContent=new Date(it.t).toLocaleString('zh-TW',{timeZone:'Asia/Taipei',hour12:false})};
