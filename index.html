@@ -6,6 +6,7 @@
 <meta name="description" content="陳思瑄 Chen Szu-Hsuan 個人設計作品集：展覽、空間裝置、品牌與海報設計。">
 </head>
 <body>
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')==='light'?'light':'dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script>
 <title>陳思瑄 作品集</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -205,7 +206,7 @@ footer.band{border-top:0;padding-block:28px 32px}
 .p-next button:hover{color:var(--red);text-decoration:none}
 
 /* ===== 頭貼 + 中英學歷 ===== */
-.intro .lead{grid-column:1/span 7;line-height:1.55;font-size:clamp(22px,2.4vw,36px);letter-spacing:.02em}
+.intro .lead{grid-column:1/span 7;line-height:1.3;font-size:clamp(18px,1.75vw,28px);margin-top:clamp(24px,5vw,96px);letter-spacing:.02em}
 .intro .lead-en{grid-column:1/span 7;margin:0;font-family:var(--sans);font-weight:500;font-size:clamp(15px,1.25vw,19px);line-height:1.6;max-width:44em;text-transform:none}
 .intro{row-gap:28px;grid-template-rows:auto 1fr;align-items:start}
 .intro .lead{line-break:strict}
@@ -342,9 +343,22 @@ footer.band{border-top:0;padding-block:28px 32px}
 :root[data-theme=dark] .p-imgs>img[src$="egg-4.webp"],:root[data-theme=dark] .p-smalls img[src$="egg-5.webp"],:root[data-theme=dark] .p-smalls img[src$="su-3.webp"]{filter:invert(1)}
 
 .clockbox{display:inline-flex;align-items:center;gap:clamp(14px,2.4vw,32px)}
-.theme-t{all:unset;cursor:pointer;font:inherit;color:inherit;letter-spacing:inherit;white-space:nowrap}
-.theme-t span{opacity:.45;transition:opacity .2s}
-.theme-t:hover span{opacity:.8}
+.theme-t{all:unset;cursor:pointer;color:inherit;display:inline-flex;align-items:center;gap:.45em;white-space:nowrap}
+.theme-t .tt-ico{font-family:"Noto Sans TC",sans-serif;font-size:1.6em;line-height:1;display:inline-block;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.theme-t .tt-txt{font-size:.85em;letter-spacing:.04em;opacity:.75;transition:opacity .2s}
+.theme-t .tt-txt{display:none}
+.theme-t{gap:.3em}
+.theme-t::before,.theme-t::after{font-size:1em;line-height:1;transition:transform .25s}
+.theme-t::before{content:"\2192"}.theme-t::after{content:"\2190"}
+.theme-t:hover::before{transform:translateX(3px)}.theme-t:hover::after{transform:translateX(-3px)}
+.theme-t.nudge::before{animation:ttl .5s ease 6 alternate}.theme-t.nudge::after{animation:ttr .5s ease 6 alternate}
+@keyframes ttl{to{transform:translateX(4px)}}@keyframes ttr{to{transform:translateX(-4px)}}
+.theme-t:hover .tt-ico{transform:rotate(-20deg) scale(1.15)}
+:root[data-theme=light] .theme-t .tt-ico{transform:rotate(180deg)}:root[data-theme=light] .theme-t:hover .tt-ico{transform:rotate(160deg) scale(1.15)}
+@keyframes ttnudge{0%,100%{transform:rotate(0)}20%{transform:rotate(-24deg) scale(1.2)}40%{transform:rotate(18deg) scale(1.2)}60%{transform:rotate(-10deg)}80%{transform:rotate(6deg)}}
+.theme-t.nudge .tt-ico{animation:ttnudge 1s ease 3}
+@media (prefers-reduced-motion:reduce){.theme-t.nudge .tt-ico{animation:none}}
+
 :root:not([data-theme=dark]) .theme-t .tt-l,:root[data-theme=dark] .theme-t .tt-d{opacity:1;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px}
 @media (prefers-color-scheme:dark){:root:not([data-theme]) .theme-t .tt-l{opacity:.45;text-decoration:none}:root:not([data-theme]) .theme-t .tt-d{opacity:1;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px}}
 @media (max-width:600px){.clockbox #clock{display:none}}
@@ -406,6 +420,15 @@ footer.band{border-top:0;padding-block:28px 32px}
 .drawer.open~.dr-tab{opacity:0;pointer-events:none}
 @media (max-width:600px){.drawer{width:100vw}}
 
+/* LIGHT：灰底紅字 */
+:root[data-theme="light"] .band{background:#e2e2e2;color:#ff0000;--ink:#ff0000;--fg:#ff0000;--line:rgba(255,0,0,.3);--muted:rgba(255,0,0,.6);--tile:rgba(255,0,0,.08)}
+:root[data-theme="light"] .band .name-mark{filter:brightness(0) saturate(100%) invert(14%) sepia(98%) saturate(7470%) hue-rotate(2deg) brightness(104%) contrast(118%)}
+:root[data-theme="light"] .band ::selection{background:#ff0000;color:#e2e2e2}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]) .band{background:#e2e2e2;color:#ff0000;--ink:#ff0000;--fg:#ff0000;--line:rgba(255,0,0,.3);--muted:rgba(255,0,0,.6);--tile:rgba(255,0,0,.08)}:root:not([data-theme="dark"]) .band .name-mark{filter:brightness(0) saturate(100%) invert(14%) sepia(98%) saturate(7470%) hue-rotate(2deg) brightness(104%) contrast(118%)}}
+/* 我關注…：一到兩行、字壓扁 */
+.intro .lead{grid-column:1/-1;line-height:1.08;text-wrap:balance}
+.intro .lead .sc{scale:1 .78}
+@media (min-width:901px){.portrait.float{width:clamp(120px,13vw,210px)}.intro .lead-en{min-height:calc(clamp(120px,13vw,210px) * 1.25)}}
 .p-title{cursor:pointer}
 .p-title:hover{color:var(--red)}
 .p-imgs>img[src$="lookyou-10.webp"]{width:auto;max-width:min(100%,309px);justify-self:center;align-self:center}
@@ -417,7 +440,7 @@ footer.band{border-top:0;padding-block:28px 32px}
 <div class="wrap">
   <header class="top">
     <nav aria-label="主選單"><a href="#work">作品 Work</a><a href="#about">關於 About</a><a href="#cv">經歷 CV</a><a href="#contact">聯絡 Contact</a></nav>
-    <span class="clockbox"><button type="button" id="theme-t" class="theme-t" aria-label="切換深色／淺色模式"><span class="tt-l">LIGHT</span> / <span class="tt-d">DARK</span></button><span id="clock">--:--:--</span></span>
+    <span class="clockbox"><button type="button" id="theme-t" class="theme-t" aria-label="切換深色／淺色模式 Light / Dark" title="點一下切換 LIGHT / DARK"><span class="tt-ico" aria-hidden="true">㋡</span><span class="tt-txt" aria-hidden="true"></span></button><span id="clock">--:--:--</span></span>
   </header>
 </div>
 
@@ -761,6 +784,8 @@ clock();setInterval(clock,1000);
     let x=ox+e.clientX-sx,y=oy+e.clientY-sy;x=Math.max(-20,Math.min(b.width-el.offsetWidth+20,x));y=Math.max(-60,Math.min(b.height-el.offsetHeight,y));
     el.style.left=x+'px';el.style.top=y+'px';el.style.right='auto'});
   const end=e=>{if(e.pointerId!==id)return;id=null;el.classList.remove('dragging')};
+  let moved=false;el.addEventListener('pointerdown',()=>moved=true);const en=box.querySelector('.lead-en');
+  const place=()=>{if(moved||!en||innerWidth<=900){if(!moved){el.style.top='';el.style.left=''}return}el.style.top=en.offsetTop+'px';el.style.left=Math.min(box.clientWidth-el.offsetWidth,Math.max(box.clientWidth*.58,en.offsetLeft+en.offsetWidth+24))+'px'};place();addEventListener('resize',place);addEventListener('load',place);document.fonts&&document.fonts.ready.then(place);
   el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
 })();
 
@@ -783,9 +808,11 @@ clock();setInterval(clock,1000);
 
 (()=>{const r=document.documentElement,b=document.getElementById('theme-t');
 let saved=null;try{saved=localStorage.getItem('theme')}catch(e){}
-if(saved==='light'||saved==='dark')r.setAttribute('data-theme',saved);
+r.setAttribute('data-theme',saved==='light'?'light':'dark');
 const cur=()=>r.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
 const sync=()=>b.setAttribute('aria-pressed',cur()==='dark');sync();
+let seen=null;try{seen=localStorage.getItem('themeSeen')}catch(e){}if(!seen){setTimeout(()=>b.classList.add('nudge'),1600);b.addEventListener('animationend',()=>b.classList.remove('nudge'),{once:false})}
+b.addEventListener('click',()=>{b.classList.remove('nudge');try{localStorage.setItem('themeSeen','1')}catch(e){}});
 b.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}sync()});})();
 
 // ===== 頭貼塗鴉 Doodle =====
