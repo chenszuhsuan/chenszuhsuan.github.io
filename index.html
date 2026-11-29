@@ -9,6 +9,7 @@
 </head>
 <body>
 <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')==='light'?'light':'dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script>
+<title>㋡瑄 design studi㋡</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;800&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;800&display=swap">
@@ -438,6 +439,7 @@ footer.band{border-top:0;padding-block:28px 32px}
 /* 頭貼彩色 */
 .intro .lead-en{grid-column:1/-1;max-width:none;text-wrap:wrap;text-align:justify;text-align-last:left}
 .intro .lead{text-wrap:wrap;text-align:justify;text-align-last:left;margin-top:clamp(60px,11vw,200px)}
+@media (max-width:900px){.intro .lead{margin-top:110px}.intro .lead,.intro .lead-en{text-align:left}}
 @media (min-width:901px){.portrait.float{width:clamp(120px,13vw,210px)}.intro .lead{margin-top:calc(clamp(120px,13vw,210px) * 1.25 - 10px)}}
 .p-title{cursor:pointer}
 .p-title:hover{color:var(--red)}
