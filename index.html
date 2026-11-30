@@ -258,7 +258,7 @@ footer.band{border-top:0;padding-block:28px 32px}
 .portrait.float.drawn{filter:none}
 .portrait.float:hover{transform:scale(1.03) rotate(-1.5deg)}
 .portrait.float.dragging{cursor:grabbing;transition:none;transform:scale(1.06) rotate(-2deg);box-shadow:0 18px 40px rgba(0,0,0,.25)}
-@media (max-width:900px){.portrait.float{touch-action:manipulation;cursor:pointer}.intro .lead,.intro .lead-en{grid-column:1/-1}.me .meta1{grid-template-columns:1fr 1fr}.portrait.float{left:auto;right:16px;top:-24px;width:110px}}
+@media (max-width:900px){.intro .lead,.intro .lead-en{grid-column:1/-1}.me .meta1{grid-template-columns:1fr 1fr}.portrait.float{left:auto;right:16px;top:-24px;width:110px}}
 
 /* ===== 專案頁回到白底乾淨版 ===== */
 .p-top{background:var(--bg);color:var(--fg);box-shadow:none;clip-path:none;padding-bottom:0;margin-bottom:0}
@@ -385,6 +385,9 @@ footer.band{border-top:0;padding-block:28px 32px}
 .dd-card svg path,.dd-big svg path{fill:none;stroke:#ff0000;stroke-linecap:round;stroke-linejoin:round}
 .dd-card time{position:absolute;left:4px;bottom:3px;font:10px/1 var(--mono,monospace);color:#fff;mix-blend-mode:difference}
 .dd-status{font-size:12px;margin-top:10px}
+.novio{all:unset;cursor:pointer;color:#ff0000;border-bottom:1px dashed currentColor;padding:0 2px;margin:0 2px;transition:opacity .2s}
+.novio:hover{opacity:.7}
+.novio:focus-visible{outline:2px solid #ff0000;outline-offset:2px}
 .dd-flips{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 18px}
 .dd-flip{flex:1 1 170px;max-width:320px;margin:0}
 .dd-flip[hidden]{display:none}
@@ -599,7 +602,7 @@ footer.band{border-top:0;padding-block:28px 32px}
       </dl>
       <div class="doodles" id="doodles">
         <div class="dd-head mono"><span>大家的思瑄</span><span class="muted" id="dd-count"></span></div>
-        <p class="mono muted dd-hint">雙擊首頁的大頭貼，就能用紅線在我臉上塗鴉，送出後會出現在這裡。Double-click my portrait to draw on it.</p>
+        <p class="mono muted dd-hint">思瑄現在沒有<button type="button" class="novio" id="novio" lang="es" aria-label="Novio，點一下翻譯並聽西班牙文發音">Novio</button>思瑄是大家的</p>
         <div class="dd-flips">
         <div class="dd-flip" id="dd-flip" hidden>
           <div class="dd-flip-stage" id="dd-flip-stage" role="img" aria-label="所有塗鴉逐格輪播 Flipbook of all doodles"></div>
@@ -830,14 +833,19 @@ M.init();
 const _render=render;render=function(){_render();M.grid()};
 const clock=()=>{document.getElementById('clock').textContent=new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Taipei',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false})+' TAIPEI'};
 clock();setInterval(clock,1000);
+// ===== Novio：點一下翻成「男朋友」並念西班牙文 =====
+(()=>{const b=document.getElementById('novio');if(!b)return;let t=0;
+  b.addEventListener('click',()=>{clearTimeout(t);const zh=b.textContent==='Novio';b.textContent=zh?'男朋友':'Novio';b.lang=zh?'zh-Hant':'es';
+    try{const ss=window.speechSynthesis;if(ss){ss.cancel();const u=new SpeechSynthesisUtterance('novio');u.lang='es-ES';u.rate=.9;const v=ss.getVoices().find(v=>/^es/i.test(v.lang));if(v)u.voice=v;ss.speak(u)}}catch(e){}
+    if(zh)t=setTimeout(()=>{b.textContent='Novio';b.lang='es'},3000)})})();
 // ===== 頭貼拖曳 =====
 (()=>{const el=document.getElementById('portrait');if(!el)return;const box=el.parentElement;let sx,sy,ox,oy,id=null;
-  el.addEventListener('pointerdown',e=>{if(innerWidth<=900)return;id=e.pointerId;el.setPointerCapture(id);el.classList.add('dragging');sx=e.clientX;sy=e.clientY;ox=el.offsetLeft;oy=el.offsetTop;e.preventDefault()});
+  el.addEventListener('pointerdown',e=>{id=e.pointerId;el.setPointerCapture(id);el.classList.add('dragging');sx=e.clientX;sy=e.clientY;ox=el.offsetLeft;oy=el.offsetTop;e.preventDefault()});
   el.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;const b=box.getBoundingClientRect();
     let x=ox+e.clientX-sx,y=oy+e.clientY-sy;x=Math.max(-20,Math.min(b.width-el.offsetWidth+20,x));y=Math.max(-60,Math.min(b.height-el.offsetHeight,y));
     el.style.left=x+'px';el.style.top=y+'px';el.style.right='auto'});
   const end=e=>{if(e.pointerId!==id)return;id=null;el.classList.remove('dragging')};
-  let moved=false;el.addEventListener('pointerdown',()=>{if(innerWidth>900)moved=true});const en=box.querySelector('.lead-en');
+  let moved=false;el.addEventListener('pointerdown',()=>moved=true);const en=box.querySelector('.lead-en');
   const place=()=>{if(moved||!en||innerWidth<=900){if(!moved){el.style.top='';el.style.left=''}return}const ld=box.querySelector('.lead');el.style.top=Math.max(0,(ld?ld.offsetTop:en.offsetTop)-el.offsetHeight-20)+'px';el.style.left=(box.clientWidth-el.offsetWidth)+'px'};place();el.addEventListener('load',place);addEventListener('resize',place);addEventListener('load',place);document.fonts&&document.fonts.ready.then(place);
   el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
 })();
