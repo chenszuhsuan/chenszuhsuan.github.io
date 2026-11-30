@@ -255,9 +255,10 @@ footer.band{border-top:0;padding-block:28px 32px}
 .me{grid-column:1/-1;grid-row:auto;display:block;border-top:1px solid rgba(0,0,0,.35);padding-top:14px}
 .me .meta1{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;font-size:13px;line-height:1.7}
 .portrait.float{position:absolute;z-index:3;left:58%;top:16%;width:clamp(120px,15vw,230px);aspect-ratio:4/5;object-fit:cover;filter:grayscale(1) contrast(1.05);background:#e2e2e2;cursor:grab;touch-action:none;user-select:none;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;margin:0}
+.portrait.float.drawn{filter:none}
 .portrait.float:hover{transform:scale(1.03) rotate(-1.5deg)}
 .portrait.float.dragging{cursor:grabbing;transition:none;transform:scale(1.06) rotate(-2deg);box-shadow:0 18px 40px rgba(0,0,0,.25)}
-@media (max-width:900px){.intro .lead,.intro .lead-en{grid-column:1/-1}.me .meta1{grid-template-columns:1fr 1fr}.portrait.float{left:auto;right:16px;top:-24px;width:110px}}
+@media (max-width:900px){.portrait.float{touch-action:manipulation;cursor:pointer}.intro .lead,.intro .lead-en{grid-column:1/-1}.me .meta1{grid-template-columns:1fr 1fr}.portrait.float{left:auto;right:16px;top:-24px;width:110px}}
 
 /* ===== 專案頁回到白底乾淨版 ===== */
 .p-top{background:var(--bg);color:var(--fg);box-shadow:none;clip-path:none;padding-bottom:0;margin-bottom:0}
@@ -384,9 +385,13 @@ footer.band{border-top:0;padding-block:28px 32px}
 .dd-card svg path,.dd-big svg path{fill:none;stroke:#ff0000;stroke-linecap:round;stroke-linejoin:round}
 .dd-card time{position:absolute;left:4px;bottom:3px;font:10px/1 var(--mono,monospace);color:#fff;mix-blend-mode:difference}
 .dd-status{font-size:12px;margin-top:10px}
-.dd-flip{margin:0 0 18px}
+.dd-flips{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 18px}
+.dd-flip{flex:1 1 170px;max-width:320px;margin:0}
 .dd-flip[hidden]{display:none}
-.dd-flip-stage{position:relative;aspect-ratio:4/5;width:min(100%,320px);background:#e2e2e2;overflow:hidden;cursor:pointer;user-select:none;-webkit-user-select:none}
+.dd-flip-stage{position:relative;aspect-ratio:4/5;width:100%;background:#e2e2e2;overflow:hidden;cursor:pointer}
+.dd-dl{all:unset;cursor:pointer;width:26px;height:26px;display:grid;place-items:center;font-size:14px;line-height:1;border:1px solid currentColor;opacity:.7}
+.dd-dl:hover{opacity:1;background:#ff0000;border-color:#ff0000;color:#0a0a0a}
+.dd-dl:focus-visible{outline:2px solid #ff0000;outline-offset:2px}
 .dd-shot{width:100%;height:100%;object-fit:cover;display:block;-webkit-touch-callout:default}
 .dd-big .dd-shot{position:absolute;inset:0}
 .dd-flip-stage .fr{position:absolute;inset:0;visibility:hidden}
@@ -394,7 +399,7 @@ footer.band{border-top:0;padding-block:28px 32px}
 .dd-flip-stage img,.dd-big img.dd-shot{filter:none}
 .dd-flip-stage svg{position:absolute;inset:0;width:100%;height:100%}
 .dd-flip-stage svg path{fill:none;stroke:#ff0000;stroke-linecap:round;stroke-linejoin:round}
-.dd-flip-bar{display:flex;align-items:center;gap:12px;margin-top:8px;font-size:12px;width:min(100%,320px);justify-content:space-between}
+.dd-flip-bar{display:flex;align-items:center;gap:12px;margin-top:8px;font-size:12px;width:100%;justify-content:space-between}
 .dd-flip-bar span:first-child{opacity:.6}
 #dd-photo{transition:opacity .45s,filter .45s}.melt #dd-photo{opacity:0;filter:blur(12px)}
 .dd-modal{position:fixed;inset:0;z-index:200;background:rgba(10,10,10,.97);display:grid;place-items:center;padding:16px}
@@ -413,6 +418,7 @@ footer.band{border-top:0;padding-block:28px 32px}
 .dd-btns,.dd-tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .dd-bar button{all:unset;box-sizing:border-box;cursor:pointer;font-family:"Inter Tight","Noto Sans TC","Helvetica Neue",Arial,sans-serif;font-size:13px;font-weight:600;letter-spacing:.01em;line-height:1;padding:10px 15px;border-radius:0;background:#262626;color:#f2f2f0;border:1px solid #3a3a3a;transition:background .15s,color .15s,border-color .15s}
 .dd-bar button:hover{background:#3a3a3a}
+.dd-bar button[hidden]{display:none}
 .dd-bar button:focus-visible{outline:2px solid #ff0000;outline-offset:2px}
 .dd-bar button[aria-pressed="true"]{background:#ff0000;border-color:#ff0000;color:#0a0a0a}
 .dd-bar .dd-send{background:#ff0000;border-color:#ff0000;color:#0a0a0a;font-weight:800}
@@ -594,9 +600,11 @@ footer.band{border-top:0;padding-block:28px 32px}
       <div class="doodles" id="doodles">
         <div class="dd-head mono"><span>大家的思瑄</span><span class="muted" id="dd-count"></span></div>
         <p class="mono muted dd-hint">雙擊首頁的大頭貼，就能用紅線在我臉上塗鴉，送出後會出現在這裡。Double-click my portrait to draw on it.</p>
+        <div class="dd-flips">
         <div class="dd-flip" id="dd-flip" hidden>
           <div class="dd-flip-stage" id="dd-flip-stage" role="img" aria-label="所有塗鴉逐格輪播 Flipbook of all doodles"></div>
-          <div class="dd-flip-bar mono"><span></span><span id="dd-flip-n"></span></div>
+          <div class="dd-flip-bar mono"><button type="button" class="dd-dl" id="dd-flip-dl" aria-label="儲存這一格 Save this frame" title="儲存 Save">↓</button><span id="dd-flip-n"></span></div>
+        </div>
         </div>
         <div class="dd-grid" id="dd-grid"></div>
         <p class="mono muted dd-status" id="dd-status"></p>
@@ -612,7 +620,7 @@ footer.band{border-top:0;padding-block:28px 32px}
     <div class="dd-canvas-wrap"><canvas id="dd-photo" class="dd-photo"></canvas><canvas id="dd-canvas"></canvas></div>
     <div class="dd-bar mono">
       <span class="dd-tools" role="group" aria-label="工具"><button type="button" id="dd-t-pen" aria-pressed="true">畫筆 Pen</button><button type="button" id="dd-t-liq" aria-pressed="false">液化 Liquify</button><button type="button" id="dd-t-stamp" aria-pressed="false">㋡ 蓋章 Stamp</button></span>
-      <span class="dd-btns" role="group" aria-label="動作"><button type="button" id="dd-undo" title="Ctrl / ⌘ + Z">復原 Undo</button><button type="button" id="dd-redo" title="Ctrl / ⌘ + Shift + Z">重做 Redo</button><button type="button" id="dd-clear">清除 Clear</button><button type="button" id="dd-close">關閉 Close</button><button type="button" id="dd-send" class="dd-send">送出 Send →</button></span>
+      <span class="dd-btns" role="group" aria-label="動作"><button type="button" id="dd-undo" title="Ctrl / ⌘ + Z">復原 Undo</button><button type="button" id="dd-redo" title="Ctrl / ⌘ + Shift + Z">重做 Redo</button><button type="button" id="dd-clear">清除 Clear</button><button type="button" id="dd-close">關閉 Close</button><button type="button" id="dd-own">用你的照片 Your photo</button><button type="button" id="dd-send" class="dd-send">送出 Send →</button><button type="button" id="dd-done" class="dd-send" hidden>完成 Done →</button><button type="button" id="dd-save" hidden>儲存 Save ↓</button></span><input type="file" id="dd-file" accept="image/*" hidden>
     </div>
     <p class="mono dd-msg" id="dd-msg" aria-live="polite"></p>
   </div>
@@ -824,12 +832,12 @@ const clock=()=>{document.getElementById('clock').textContent=new Date().toLocal
 clock();setInterval(clock,1000);
 // ===== 頭貼拖曳 =====
 (()=>{const el=document.getElementById('portrait');if(!el)return;const box=el.parentElement;let sx,sy,ox,oy,id=null;
-  el.addEventListener('pointerdown',e=>{id=e.pointerId;el.setPointerCapture(id);el.classList.add('dragging');sx=e.clientX;sy=e.clientY;ox=el.offsetLeft;oy=el.offsetTop;e.preventDefault()});
+  el.addEventListener('pointerdown',e=>{if(innerWidth<=900)return;id=e.pointerId;el.setPointerCapture(id);el.classList.add('dragging');sx=e.clientX;sy=e.clientY;ox=el.offsetLeft;oy=el.offsetTop;e.preventDefault()});
   el.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;const b=box.getBoundingClientRect();
     let x=ox+e.clientX-sx,y=oy+e.clientY-sy;x=Math.max(-20,Math.min(b.width-el.offsetWidth+20,x));y=Math.max(-60,Math.min(b.height-el.offsetHeight,y));
     el.style.left=x+'px';el.style.top=y+'px';el.style.right='auto'});
   const end=e=>{if(e.pointerId!==id)return;id=null;el.classList.remove('dragging')};
-  let moved=false;el.addEventListener('pointerdown',()=>moved=true);const en=box.querySelector('.lead-en');
+  let moved=false;el.addEventListener('pointerdown',()=>{if(innerWidth>900)moved=true});const en=box.querySelector('.lead-en');
   const place=()=>{if(moved||!en||innerWidth<=900){if(!moved){el.style.top='';el.style.left=''}return}const ld=box.querySelector('.lead');el.style.top=Math.max(0,(ld?ld.offsetTop:en.offsetTop)-el.offsetHeight-20)+'px';el.style.left=(box.clientWidth-el.offsetWidth)+'px'};place();el.addEventListener('load',place);addEventListener('resize',place);addEventListener('load',place);document.fonts&&document.fonts.ready.then(place);
   el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
 })();
@@ -877,7 +885,7 @@ b.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';r.setAttri
   const lw=()=>Math.max(3,W*0.008);
   // 照片底圖
   const base=document.createElement('canvas');base.width=PW;base.height=PH;const bctx=base.getContext('2d',{willReadFrequently:true});
-  let baseData=null;const photo=new Image();
+  let baseData=null,own=null;const photo=new Image();const ed=()=>own||baseData;
   const ready=new Promise(res=>{photo.onload=()=>{const ir=photo.naturalWidth/photo.naturalHeight,cr=PW/PH;let sw,sh,sx,sy;
     if(ir>cr){sh=photo.naturalHeight;sw=sh*cr;sx=(photo.naturalWidth-sw)/2;sy=0}else{sw=photo.naturalWidth;sh=sw/cr;sx=0;sy=(photo.naturalHeight-sh)/2}
     bctx.drawImage(photo,sx,sy,sw,sh,0,0,PW,PH);try{baseData=bctx.getImageData(0,0,PW,PH)}catch(e){baseData=null}res()};photo.onerror=res});
@@ -896,9 +904,9 @@ b.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';r.setAttri
   const scaleBase=(w,h)=>{if(w===PW&&h===PH)return baseData.data;const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(base,0,0,w,h);return x.getImageData(0,0,w,h).data};
   // 目前畫面
   let photoPx=null;
-  const rebuildPhoto=()=>{if(!baseData){pc.width=PW;pc.height=PH;pctx.drawImage(base,0,0);return}
-    photoPx=applyWarps(baseData.data,PW,PH,acts.filter(a=>a.k==='w').map(a=>a.pts));paintPhoto()};
-  const paintPhoto=()=>{pc.width=PW;pc.height=PH;pctx.putImageData(new ImageData(new Uint8ClampedArray(photoPx||baseData.data),PW,PH),0,0)};
+  const rebuildPhoto=()=>{if(!ed()){pc.width=PW;pc.height=PH;pctx.drawImage(base,0,0);return}
+    photoPx=applyWarps(ed().data,PW,PH,acts.filter(a=>a.k==='w').map(a=>a.pts));paintPhoto()};
+  const paintPhoto=()=>{pc.width=PW;pc.height=PH;pctx.putImageData(new ImageData(new Uint8ClampedArray(photoPx||ed().data),PW,PH),0,0)};
   const fit=()=>{const r=wrap.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);draw()};
   const draw=()=>{ctx.clearRect(0,0,cv.width,cv.height);const sx=cv.width/W,sy=cv.height/H;ctx.strokeStyle='#ff0000';ctx.lineCap=ctx.lineJoin='round';ctx.lineWidth=lw()*sx;
     acts.forEach(a=>{if(a.k!=='d')return;(a.s||[a.pts]).forEach(st=>{if(!st.length)return;ctx.beginPath();ctx.moveTo(st[0][0]*sx,st[0][1]*sy);if(st.length===1)ctx.lineTo(st[0][0]*sx+.1,st[0][1]*sy);st.forEach(([x,y])=>ctx.lineTo(x*sx,y*sy));ctx.stroke()})});
@@ -918,23 +926,50 @@ b.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';r.setAttri
   cv.addEventListener('pointerleave',()=>{hover=null;if(!cur)draw()});
   const sharp=px=>{let s=0,n=0;for(let y=2;y<PH-2;y+=2)for(let x=2;x<PW-2;x+=2){const o=(y*PW+x)*4,g=px[o+1],l=4*g-px[o-3]-px[o+5]-px[o-PW*4+1]-px[o+PW*4+1];s+=l*l;n++}return s/n};
   let baseSharp=0;window.__ddSharp=()=>photoPx&&baseSharp?sharp(photoPx)/baseSharp:1;
-  const melt=()=>{if(!photoPx||!baseData)return;if(!baseSharp)baseSharp=sharp(baseData.data);if(sharp(photoPx)/baseSharp>MELT)return;
+  const melt=()=>{if(!photoPx||!ed())return;if(!baseSharp)baseSharp=sharp(ed().data);if(sharp(photoPx)/baseSharp>MELT)return;
     acts=acts.filter(a=>a.k!=='w');redo=[];wrap.classList.add('melt');msg.textContent='臉糊掉了，重新來過 ㋡ Melted, starting over.';
     setTimeout(()=>{rebuildPhoto();draw();upd();wrap.classList.remove('melt')},450);setTimeout(()=>{if(/Melted/.test(msg.textContent))msg.textContent=''},2600)};
   const MELT=.5;
   const up=()=>{const w=cur&&cur.k==='w';if(w&&cur.pts.length<2){acts.pop()}cur=null;upd();if(w)melt()};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
   const ser=k=>acts.filter(a=>a.k===k).flatMap(a=>a.s||[a.pts]).map(st=>'M'+st.map(p=>p.join(' ')).join('L')).join('');
-  const upd=()=>{sendBtn.disabled=!acts.length||sending||!db;undoBtn.disabled=!acts.length;redoBtn.disabled=!redo.length};
+  const upd=()=>{sendBtn.disabled=!acts.length||sending||!db;doneBtn.disabled=!acts.length;undoBtn.disabled=!acts.length;redoBtn.disabled=!redo.length};
   const doUndo=()=>{if(cur||!acts.length)return;const a=acts.pop();redo.push(a);if(a.k==='w')rebuildPhoto();draw();upd()};
   const doRedo=()=>{if(cur||!redo.length)return;const a=redo.pop();acts.push(a);if(a.k==='w')rebuildPhoto();draw();upd()};
   const setTool=t=>{tool=t;penBtn.setAttribute('aria-pressed',t==='pen');liqBtn.setAttribute('aria-pressed',t==='liq');stBtn.setAttribute('aria-pressed',t==='stamp');wrap.classList.toggle('liq',t==='liq');wrap.classList.toggle('stamp',t==='stamp');draw()};
   penBtn.onclick=()=>setTool('pen');liqBtn.onclick=()=>setTool('liq');stBtn.onclick=()=>setTool('stamp');
-  const big=modal.querySelector('.dd-stage'),edits=()=>[...big.querySelectorAll('.dd-tools,#dd-undo,#dd-redo,#dd-clear,#dd-send')];
-  const open=async()=>{mode='draw';acts=[];redo=[];modal.hidden=false;document.body.classList.add('locked');
+  const big=modal.querySelector('.dd-stage'),edits=()=>[...big.querySelectorAll('.dd-tools,#dd-undo,#dd-redo,#dd-clear,#dd-send,#dd-own')];
+  const open=async()=>{mode='draw';acts=[];redo=[];own=null;baseSharp=0;setOwnUI();backBtn.hidden=true;saveBtn.hidden=true;modal.hidden=false;document.body.classList.add('locked');
     wrap.style.display='';edits().forEach(b=>b.style.display='');big.querySelector('.dd-big')?.remove();setTool('pen');
     msg.textContent=db?'':'這裡無法連線到塗鴉牆，畫好的塗鴉不會被存起來。Saving is unavailable here.';
     await ready;rebuildPhoto();if(!baseData)liqBtn.disabled=true;requestAnimationFrame(fit);upd()};
-  const close=()=>{modal.hidden=true;document.body.classList.remove('locked');cur=null};
+  const close=()=>{modal.hidden=true;document.body.classList.remove('locked');cur=null;own=null};
+  // 存圖：手機用分享選單（可選「儲存影像」存進相簿），不支援時改成下載
+  const saveShot=(url,name)=>{if(!url||!/^data:/.test(url))return;const [h,b64]=url.split(','),bin=atob(b64),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
+    const blob=new Blob([u8],{type:'image/jpeg'}),file=new File([blob],name,{type:'image/jpeg'});
+    const dl=()=>{const a=document.createElement('a'),o=URL.createObjectURL(blob);a.href=o;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(o),8000)};
+    if(window.claude&&claude.use){claude.use('downloads').then(d=>d?d.save({filename:name,data:blob}).catch(()=>{}):dl());return}
+    if(navigator.canShare&&navigator.share&&/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)){try{if(navigator.canShare({files:[file]})){navigator.share({files:[file]}).catch(e=>{if(e&&e.name!=='AbortError')dl()});return}}catch(e){}}
+    dl()};
+  const stamp=()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return d.getFullYear()+z(d.getMonth()+1)+z(d.getDate())+'-'+z(d.getHours())+z(d.getMinutes())+z(d.getSeconds())};
+  const saveBtn=document.getElementById('dd-save');saveBtn.onclick=()=>saveShot(big.querySelector('.dd-big .dd-shot')?.src,'szuhsuan-doodle-'+stamp()+'.jpg');
+  // 用訪客自己的照片玩：只在訪客的瀏覽器裡處理，不上傳、不存檔、不進塗鴉牆
+  const ownBtn=document.getElementById('dd-own'),doneBtn=document.getElementById('dd-done'),fileIn=document.getElementById('dd-file');
+  function setOwnUI(){const o=!!own;sendBtn.hidden=o;doneBtn.hidden=!o;ownBtn.textContent=o?'換回思瑄 Back to me':'用你的照片 Your photo'}
+  ownBtn.onclick=()=>{if(own){own=null;baseSharp=0;acts=[];redo=[];setOwnUI();rebuildPhoto();draw();upd();msg.textContent=db?'':msg.textContent;return}fileIn.value='';fileIn.click()};
+  fileIn.onchange=()=>{const f=fileIn.files&&fileIn.files[0];if(!f)return;const u=URL.createObjectURL(f),im=new Image();
+    im.onload=()=>{const ir=im.naturalWidth/im.naturalHeight,cr=PW/PH;let sw,sh,sx,sy;
+      if(ir>cr){sh=im.naturalHeight;sw=sh*cr;sx=(im.naturalWidth-sw)/2;sy=0}else{sw=im.naturalWidth;sh=sw/cr;sx=0;sy=(im.naturalHeight-sh)/2}
+      const c=document.createElement('canvas');c.width=PW;c.height=PH;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,sx,sy,sw,sh,0,0,PW,PH);URL.revokeObjectURL(u);
+      own=x.getImageData(0,0,PW,PH);baseSharp=0;acts=[];redo=[];liqBtn.disabled=false;setOwnUI();rebuildPhoto();draw();upd();
+      msg.textContent='照片只留在你的裝置上，不會上傳。Your photo stays on your device.'};
+    im.onerror=()=>{URL.revokeObjectURL(u);msg.textContent='這張照片打不開，換一張試試。Couldn\'t open that photo.'};im.src=u};
+  const ownShot=()=>{const c=document.createElement('canvas');c.width=PW;c.height=PH;const x=c.getContext('2d'),px=new Uint8ClampedArray(photoPx||ed().data);
+    for(let i=0;i<px.length;i+=4){let g=(.299*px[i]+.587*px[i+1]+.114*px[i+2]-128)*1.05+128;g=g<0?0:g>255?255:g;px[i]=px[i+1]=px[i+2]=g;px[i+3]=255}
+    x.putImageData(new ImageData(px,PW,PH),0,0);x.scale(PW/W,PH/H);x.strokeStyle='#ff0000';x.lineCap='round';x.lineJoin='round';x.lineWidth=lw();try{x.stroke(new Path2D(ser('d')))}catch(e){}return c.toDataURL('image/jpeg',.92)};
+  const backBtn=document.createElement('button');backBtn.type='button';backBtn.textContent='繼續畫 Keep drawing';backBtn.hidden=true;doneBtn.after(backBtn);
+  doneBtn.onclick=()=>{if(!own||!acts.length)return;mode='view';const b=document.createElement('div');b.className='dd-big';const im=new Image();im.className='dd-shot';im.alt='我的塗鴉 My doodle';im.src=ownShot();b.append(im);big.prepend(b);
+    wrap.style.display='none';edits().forEach(e=>e.style.display='none');doneBtn.hidden=true;backBtn.hidden=false;saveBtn.hidden=false;msg.textContent=''};
+  backBtn.onclick=()=>{mode='draw';saveBtn.hidden=true;big.querySelector('.dd-big')?.remove();wrap.style.display='';edits().forEach(e=>e.style.display='');backBtn.hidden=true;setOwnUI();requestAnimationFrame(fit)};
   const toWall=()=>{close();window.__openAbout&&window.__openAbout('doodles')};
   let lastTap=0;
   pt.addEventListener('dblclick',e=>{e.preventDefault();open()});
@@ -960,31 +995,28 @@ b.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';r.setAttri
     x.putImageData(new ImageData(px,w,h),0,0);x.save();x.scale(w/W,h/H);x.strokeStyle='#ff0000';x.lineCap='round';x.lineJoin='round';x.lineWidth=lw();
     try{x.stroke(new Path2D(it.p||''))}catch(e){}x.restore();return c.toDataURL('image/jpeg',.9)}));
   const imgFor=it=>{const im=new Image();im.alt='大家的思瑄 塗鴉';im.draggable=false;im.className='dd-shot';compose(it).then(u=>im.src=u);return im};
-  const view=async(it)=>{await open();mode='view';wrap.style.display='none';edits().forEach(b=>b.style.display='none');
+  const view=async(it)=>{await open();mode='view';saveBtn.hidden=false;wrap.style.display='none';edits().forEach(b=>b.style.display='none');
     const b=document.createElement('div');b.className='dd-big';b.append(imgFor(it));big.prepend(b);
     msg.textContent=new Date(it.t).toLocaleString('zh-TW',{timeZone:'Asia/Taipei',hour12:false})};
   let items=[];
-  // 逐格動畫：所有人的塗鴉依序疊在頭貼上輪播
-  const flip=document.getElementById('dd-flip'),fStage=document.getElementById('dd-flip-stage'),fN=document.getElementById('dd-flip-n');
-  const FPS_MS=170,reduceM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let fFrames=[],fIdx=0,fTimer=0,fPlaying=true,fSeen=false,fKey='';
-  const fShow=i=>{if(!fFrames.length)return;fIdx=(i+fFrames.length)%fFrames.length;const it=fFrames[fIdx];
-    if(!it.el){const d=imgFor(it.it);d.classList.add('fr');fStage.appendChild(d);it.el=d}
-    fStage.querySelectorAll('.fr.on').forEach(e=>e.classList.remove('on'));it.el.classList.add('on');
-    fN.textContent=String(fIdx+1).padStart(2,'0')+' / '+String(fFrames.length).padStart(2,'0')};
-  const fTick=()=>{clearTimeout(fTimer);if(!fPlaying||!fSeen||document.hidden)return;fShow(fIdx+1);fTimer=setTimeout(fTick,FPS_MS)};
-  const fSet=on=>{if(fPlaying===on)return;fPlaying=on;if(on)fTimer=setTimeout(fTick,FPS_MS);else clearTimeout(fTimer)};
-  // 按住暫停、放開繼續；手機長按跳出「儲存影像」選單時先停著，等下一次點畫面或 8 秒後再播
-  let fHold=0;const fResume=()=>{clearTimeout(fHold);fSet(true)};
-  fStage.addEventListener('pointerdown',()=>{clearTimeout(fHold);fSet(false)});
-  ['pointerup','pointerleave'].forEach(t=>fStage.addEventListener(t,e=>{if(e.pointerType==='mouse'||t==='pointerup')fResume()}));
-  fStage.addEventListener('pointercancel',()=>{clearTimeout(fHold);fHold=setTimeout(fResume,8000);document.addEventListener('pointerdown',fResume,{once:true,capture:true})});
-  fStage.addEventListener('contextmenu',()=>{clearTimeout(fHold);fHold=setTimeout(fResume,8000);document.addEventListener('pointerdown',fResume,{once:true,capture:true})});
-  document.addEventListener('visibilitychange',fTick);
-  new IntersectionObserver(es=>{fSeen=es.some(e=>e.isIntersecting);fTick()}).observe(fStage);
-  const fBuild=()=>{const list=items.slice(0,120).slice().reverse(),key=list.map(x=>x.t+':'+(x.p||'').length).join(',');if(key===fKey)return;fKey=key;
-    fStage.textContent='';fFrames=list.map(it=>({it}));flip.hidden=fFrames.length<2;fIdx=-1;if(fFrames.length)fShow(0);fTick();
-    let k=0;const pre=()=>{if(k>=fFrames.length)return;compose(fFrames[k++].it).then(()=>setTimeout(pre,30))};pre()};
+  // 逐格動畫：依序輪播，按住暫停、放開繼續；手機長按跳出存圖選單時先停著，等下一次點畫面或 8 秒後再播
+  const FPS_MS=170;
+  const makeFlip=(rootId,make,pre)=>{const root=document.getElementById(rootId),stage=document.getElementById(rootId+'-stage')||document.getElementById('dd-flip-stage'),nEl=root.querySelector('[id$="-n"]');
+    let fr=[],idx=0,timer=0,playing=true,seen=false,key='',hold=0;
+    const show=i=>{if(!fr.length)return;idx=(i+fr.length)%fr.length;const f=fr[idx];if(!f.el){f.el=make(f.it);f.el.classList.add('fr');stage.appendChild(f.el)}
+      stage.querySelectorAll('.fr.on').forEach(e=>e.classList.remove('on'));f.el.classList.add('on');nEl.textContent=String(idx+1).padStart(2,'0')+' / '+String(fr.length).padStart(2,'0')};
+    const tick=()=>{clearTimeout(timer);if(!playing||!seen||document.hidden||fr.length<2)return;show(idx+1);timer=setTimeout(tick,FPS_MS)};
+    const set=on=>{if(playing===on)return;playing=on;if(on)timer=setTimeout(tick,FPS_MS);else clearTimeout(timer)};
+    const resume=()=>{clearTimeout(hold);set(true)},later=()=>{clearTimeout(hold);hold=setTimeout(resume,8000);document.addEventListener('pointerdown',resume,{once:true,capture:true})};
+    stage.addEventListener('pointerdown',()=>{clearTimeout(hold);set(false)});
+    ['pointerup','pointerleave'].forEach(t=>stage.addEventListener(t,e=>{if(e.pointerType==='mouse'||t==='pointerup')resume()}));
+    stage.addEventListener('pointercancel',later);stage.addEventListener('contextmenu',later);
+    document.addEventListener('visibilitychange',tick);new IntersectionObserver(es=>{seen=es.some(e=>e.isIntersecting);tick()}).observe(stage);
+    root.querySelector('.dd-dl').onclick=()=>saveShot(stage.querySelector('.fr.on')?.src,'szuhsuan-'+rootId.slice(3)+'-'+stamp()+'.jpg');
+    return{set:(list,k,min)=>{if(k===key)return;key=k;stage.textContent='';fr=list.map(it=>({it}));root.hidden=fr.length<min;idx=-1;if(fr.length)show(0);tick();
+      if(pre){let j=0;const go=()=>{if(j>=fr.length)return;pre(fr[j++].it).then(()=>setTimeout(go,30))};go()}}}};
+  const flipD=makeFlip('dd-flip',it=>imgFor(it),compose);
+  const fBuild=()=>{const list=items.slice(0,120).slice().reverse();flipD.set(list,list.map(x=>x.t+':'+(x.p||'').length).join(','),2)};
   const render=()=>{grid.textContent='';count.textContent=items.length?items.length+' 張 drawings':'';
     if(!items.length&&db){status.textContent='還沒有人塗鴉，來當第一個吧。No doodles yet.';return}
     items.slice(0,240).forEach(it=>{const f=document.createElement('figure');f.className='dd-card';f.tabIndex=0;
@@ -992,14 +1024,16 @@ b.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';r.setAttri
       f.append(photoFor(it,160,200),svgFor(it.p),tm);f.onclick=()=>view(it);f.onkeydown=e=>{if(e.key==='Enter')view(it)};grid.appendChild(f)});
     if(items.length)status.textContent='';fBuild()};
   const MAXP=60000,OK=/^[ML0-9 \-]*$/;
-  sendBtn.onclick=async()=>{if(!db||!uid||!acts.length||sending)return;const d=ser('d'),w=ser('w');if(d.length+w.length>MAXP){msg.textContent='內容太多了，請少畫一點再送出。Too much to save.';return}
+  // 送出後把首頁頭貼換成剛畫好的版本：只有畫的人自己看得到，重新整理就恢復
+  const swapPortrait=()=>{try{if(!ed())return;pt.src=ownShot();pt.classList.add('drawn')}catch(e){}};
+  sendBtn.onclick=async()=>{if(own||!db||!uid||!acts.length||sending)return;const d=ser('d'),w=ser('w');if(d.length+w.length>MAXP){msg.textContent='內容太多了，請少畫一點再送出。Too much to save.';return}
     sending=true;upd();msg.textContent='送出中… Sending…';
     if(db===FB){try{const r=await fetch(FB_URL+'?key='+FB_KEY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{p:{stringValue:d},w:{stringValue:w},t:{timestampValue:new Date().toISOString()}}})});
-        if(!r.ok)throw new Error(r.status);acts=[];redo=[];rebuildPhoto();draw();msg.textContent='已送出，謝謝你的塗鴉！Saved to the wall.';fbLoad();setTimeout(toWall,900)}
+        if(!r.ok)throw new Error(r.status);swapPortrait();acts=[];redo=[];rebuildPhoto();draw();msg.textContent='已送出，謝謝你的塗鴉！Saved to the wall.';fbLoad();setTimeout(toWall,900)}
       catch(e){msg.textContent='送出失敗，請稍後再試。Couldn\'t save, try again later.'}finally{sending=false;upd()}return}
     try{const ref=db.doc('doodles/'+uid);const snap=await ref.get();let list=(snap.exists&&Array.isArray(snap.data().items))?snap.data().items.map(x=>({p:x.p||'',w:x.w||'',t:x.t})):[];
       list.push({p:d,w,t:Date.now()});let size=JSON.stringify(list).length;while(list.length>1&&(list.length>20||size>200000)){list.shift();size=JSON.stringify(list).length}
-      await ref.set({items:list,uid});acts=[];redo=[];rebuildPhoto();draw();msg.textContent='已送出，謝謝你的塗鴉！Saved to the wall.';setTimeout(toWall,900)}
+      await ref.set({items:list,uid,faces:(snap.exists&&Array.isArray(snap.data().faces))?snap.data().faces:[]});swapPortrait();acts=[];redo=[];rebuildPhoto();draw();msg.textContent='已送出，謝謝你的塗鴉！Saved to the wall.';setTimeout(toWall,900)}
     catch(e){msg.textContent=(e&&(e.code==='permission_denied'||e.code==='not_granted'))?'你目前沒有存入塗鴉牆的權限。You can\'t save here.':(e&&e.code==='quota_exceeded')?'塗鴉牆已經滿了。The wall is full.':'送出失敗，請稍後再試。Couldn\'t save, try again later.'}
     finally{sending=false;upd()}};
   status.textContent='塗鴉牆載入中… Loading…';
