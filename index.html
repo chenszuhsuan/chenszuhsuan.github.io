@@ -324,8 +324,8 @@ footer.band{border-top:0;padding-block:28px 32px}
 .p-reel .reel-qr:hover span{color:var(--red)}
 @media (max-width:600px){.p-reel{flex-direction:column;align-items:flex-start}.p-reel .reel-v{grid-template-columns:repeat(2,minmax(0,1fr));width:100%}}
 
-.p-band{grid-column:1/-1;margin:0;background:var(--red);box-shadow:0 0 0 100vmax var(--red);clip-path:inset(0 -100vmax);padding:clamp(28px,5vw,64px) 0;display:grid;place-items:center}
-.p-band img{width:min(100%,1100px);background:none!important}
+.p-band{grid-column:1/-1;margin:0;background:#d6fd52;box-shadow:0 0 0 100vmax #d6fd52;clip-path:inset(0 -100vmax);padding:clamp(28px,5vw,64px) 0;display:grid;place-items:center}
+.p-band img{width:min(100%,1100px);background:none!important;filter:brightness(0)}
 .p-corner{grid-column:10/-1;justify-self:end;margin:0;width:clamp(90px,10vw,150px)}
 .p-corner img{width:100%;background:none!important;filter:invert(1);animation:jellyFloat 5s ease-in-out infinite}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .p-corner img{filter:none}}
@@ -445,6 +445,14 @@ footer.band{border-top:0;padding-block:28px 32px}
 .intro .lead{text-wrap:wrap;text-align:justify;text-align-last:left;margin-top:clamp(60px,11vw,200px)}
 @media (max-width:900px){.intro .lead{margin-top:110px}.intro .lead,.intro .lead-en{text-align:left}}
 @media (min-width:901px){.portrait.float{width:clamp(120px,13vw,210px)}.intro .lead{margin-top:calc(clamp(120px,13vw,210px) * 1.25 - 10px)}}
+/* 作品內頁字級縮小 */
+.panel .p-title{font-size:clamp(32px,5.6vw,84px)}
+.p-head .quote{font-size:clamp(20px,2vw,30px);line-height:1.2}
+.p-head .desc{font-size:14px;line-height:1.75}
+.p-head .desc.en{font-size:12px}
+.p-head dl{font-size:12px}
+.panel-bar{font-size:13px}
+.p-next button{font-size:clamp(18px,1.8vw,26px)}
 .p-title{cursor:pointer}
 .p-title:hover{color:var(--red)}
 .p-imgs>img[src$="lookyou-10.webp"]{width:auto;max-width:min(100%,309px);justify-self:center;align-self:center}
