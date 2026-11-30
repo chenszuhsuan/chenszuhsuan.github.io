@@ -387,6 +387,10 @@ footer.band{border-top:0;padding-block:28px 32px}
 .dd-status{font-size:12px;margin-top:10px}
 .novio{all:unset;cursor:pointer;color:#ff0000;border-bottom:1px dashed currentColor;padding:0 2px;margin:0 2px;transition:opacity .2s}
 .novio:hover{opacity:.7}
+.novio-w{position:relative;display:inline-block}
+.novio-pop{position:absolute;left:0;top:calc(100% + 8px);z-index:5;width:max-content;max-width:min(240px,70vw);padding:8px 10px;background:#ff0000;color:#0a0a0a;font-size:12px;line-height:1.5;letter-spacing:.02em;text-transform:none;animation:novioIn .25s cubic-bezier(.2,.8,.2,1)}
+.novio-pop[hidden]{display:none}
+@keyframes novioIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 .novio:focus-visible{outline:2px solid #ff0000;outline-offset:2px}
 .dd-flips{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 18px}
 .dd-flip{flex:1 1 170px;max-width:320px;margin:0}
@@ -602,7 +606,7 @@ footer.band{border-top:0;padding-block:28px 32px}
       </dl>
       <div class="doodles" id="doodles">
         <div class="dd-head mono"><span>大家的思瑄</span><span class="muted" id="dd-count"></span></div>
-        <p class="mono muted dd-hint">思瑄現在沒有<button type="button" class="novio" id="novio" lang="es" aria-label="Novio，點一下翻譯並聽西班牙文發音">Novio</button>思瑄是大家的</p>
+        <p class="mono muted dd-hint">思瑄現在沒有<span class="novio-w"><button type="button" class="novio" id="novio" lang="es" aria-label="Novio，點一下翻譯並聽西班牙文發音" aria-describedby="novio-pop">Novio</button><span class="novio-pop" id="novio-pop" role="status" hidden>我喜歡善良單眼皮厚嘴唇的人❤<br>我喜歡狗狗</span></span>思瑄是大家的</p>
         <div class="dd-flips">
         <div class="dd-flip" id="dd-flip" hidden>
           <div class="dd-flip-stage" id="dd-flip-stage" role="img" aria-label="所有塗鴉逐格輪播 Flipbook of all doodles"></div>
@@ -835,9 +839,10 @@ const clock=()=>{document.getElementById('clock').textContent=new Date().toLocal
 clock();setInterval(clock,1000);
 // ===== Novio：點一下翻成「男朋友」並念西班牙文 =====
 (()=>{const b=document.getElementById('novio');if(!b)return;let t=0;
-  b.addEventListener('click',()=>{clearTimeout(t);const zh=b.textContent==='Novio';b.textContent=zh?'男朋友':'Novio';b.lang=zh?'zh-Hant':'es';
+  const pop=document.getElementById('novio-pop');
+  b.addEventListener('click',()=>{clearTimeout(t);const zh=b.textContent==='Novio';b.textContent=zh?'男朋友':'Novio';b.lang=zh?'zh-Hant':'es';pop.hidden=!zh;
     try{const ss=window.speechSynthesis;if(ss){ss.cancel();const u=new SpeechSynthesisUtterance('novio');u.lang='es-ES';u.rate=.9;const v=ss.getVoices().find(v=>/^es/i.test(v.lang));if(v)u.voice=v;ss.speak(u)}}catch(e){}
-    if(zh)t=setTimeout(()=>{b.textContent='Novio';b.lang='es'},3000)})})();
+    if(zh)t=setTimeout(()=>{b.textContent='Novio';b.lang='es';pop.hidden=true},4500)})})();
 // ===== 頭貼拖曳 =====
 (()=>{const el=document.getElementById('portrait');if(!el)return;const box=el.parentElement;let sx,sy,ox,oy,id=null;
   el.addEventListener('pointerdown',e=>{id=e.pointerId;el.setPointerCapture(id);el.classList.add('dragging');sx=e.clientX;sy=e.clientY;ox=el.offsetLeft;oy=el.offsetTop;e.preventDefault()});
