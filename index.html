@@ -331,6 +331,11 @@ footer.band{border-top:0;padding-block:28px 32px}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .p-corner img{filter:none}}
 :root[data-theme=dark] .p-corner img{filter:none}
 @media (max-width:600px){.p-corner{grid-column:1/-1}}
+.p-corner.note{width:clamp(150px,16vw,240px);perspective:900px}
+.p-corner.note img,:root[data-theme=dark] .p-corner.note img{filter:drop-shadow(0 10px 14px rgba(0,0,0,.18));transform-origin:50% 2%;animation:noteSwing 4.2s ease-in-out infinite}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .p-corner.note img{filter:drop-shadow(0 10px 14px rgba(0,0,0,.18))}}
+@keyframes noteSwing{0%,100%{transform:rotate(-3deg) rotateX(0)}25%{transform:rotate(0) rotateX(8deg)}50%{transform:rotate(3deg) rotateX(0)}75%{transform:rotate(0) rotateX(-6deg)}}
+@media (prefers-reduced-motion:reduce){.p-corner.note img{animation:none}}
 
 .p-yt{grid-column:1/-1;margin:0}
 .p-yt .yt-frame{position:relative;aspect-ratio:16/9;background:#000;max-width:1100px}
@@ -379,6 +384,18 @@ footer.band{border-top:0;padding-block:28px 32px}
 .dd-card svg path,.dd-big svg path{fill:none;stroke:#ff0000;stroke-linecap:round;stroke-linejoin:round}
 .dd-card time{position:absolute;left:4px;bottom:3px;font:10px/1 var(--mono,monospace);color:#fff;mix-blend-mode:difference}
 .dd-status{font-size:12px;margin-top:10px}
+.dd-flip{margin:0 0 18px}
+.dd-flip[hidden]{display:none}
+.dd-flip-stage{position:relative;aspect-ratio:4/5;width:min(100%,320px);background:#e2e2e2;overflow:hidden;cursor:pointer;user-select:none;-webkit-user-select:none}
+.dd-shot{width:100%;height:100%;object-fit:cover;display:block;-webkit-touch-callout:default}
+.dd-big .dd-shot{position:absolute;inset:0}
+.dd-flip-stage .fr{position:absolute;inset:0;visibility:hidden}
+.dd-flip-stage .fr.on{visibility:visible}
+.dd-flip-stage img,.dd-big img.dd-shot{filter:none}
+.dd-flip-stage svg{position:absolute;inset:0;width:100%;height:100%}
+.dd-flip-stage svg path{fill:none;stroke:#ff0000;stroke-linecap:round;stroke-linejoin:round}
+.dd-flip-bar{display:flex;align-items:center;gap:12px;margin-top:8px;font-size:12px;width:min(100%,320px);justify-content:space-between}
+.dd-flip-bar span:first-child{opacity:.6}
 #dd-photo{transition:opacity .45s,filter .45s}.melt #dd-photo{opacity:0;filter:blur(12px)}
 .dd-modal{position:fixed;inset:0;z-index:200;background:rgba(10,10,10,.97);display:grid;place-items:center;padding:16px}
 .dd-modal[hidden]{display:none}
@@ -577,6 +594,10 @@ footer.band{border-top:0;padding-block:28px 32px}
       <div class="doodles" id="doodles">
         <div class="dd-head mono"><span>大家的思瑄</span><span class="muted" id="dd-count"></span></div>
         <p class="mono muted dd-hint">雙擊首頁的大頭貼，就能用紅線在我臉上塗鴉，送出後會出現在這裡。Double-click my portrait to draw on it.</p>
+        <div class="dd-flip" id="dd-flip" hidden>
+          <div class="dd-flip-stage" id="dd-flip-stage" role="img" aria-label="所有塗鴉逐格輪播 Flipbook of all doodles"></div>
+          <div class="dd-flip-bar mono"><span></span><span id="dd-flip-n"></span></div>
+        </div>
         <div class="dd-grid" id="dd-grid"></div>
         <p class="mono muted dd-status" id="dd-status"></p>
       </div>
@@ -650,7 +671,7 @@ const W=[
   q:"海報是在平面上與大眾對話的窗口。",
   d:"以日常的西瓜為靈感，探索有機自然與幾何圖形之間的關係。將瓜皮紋理與果肉纖維，轉化為幾何圖形與肌理模組，經由多種排列組合，重構西瓜在平面海報上的視覺張力。",
   e:"Abstracting rind textures and pulp fibers into modular shapes, the posters translate sensory details into pure visual rhythm.",
-  img:["melon-1.webp","melon-2.webp","melon-3.webp","melon-4.webp"]},
+  img:["melon-1.webp","melon-2.webp","melon-3.webp"],corner:"melon-4.webp",cornerCls:"note"},
  {id:"posters",cat:"poster",zh:"海報選輯",en:"Poster Collection",yr:"2024–2026",team:"個人創作",role:"海報設計",
   q:"在字體排印、材質肌理與媒介實驗的交織下，褪去多餘機能，展現創作最純粹的內在品性。",
   d:"2024 至 2026 年間的海報作品選輯。",
@@ -746,7 +767,7 @@ function openP(id,now){
     <dl class="mono"><dt>項目</dt><dd>${w.en}</dd><dt>年份</dt><dd>${w.yr}</dd><dt>團隊</dt><dd>${w.team}</dd><dt>負責</dt><dd>${w.role}</dd>${(w.info||[]).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>
   </div>
   ${w.deco?`<div class="p-deco" aria-hidden="true"><img class="d-icons" src="img/${w.deco[0]}.png" alt=""><img class="d-prints" src="img/${w.deco[1]}.png" alt=""><img class="d-prints d2" src="img/${w.deco[1]}.png" alt=""></div>`:""}
-  <div class="p-imgs${w.posters?' posters':''}">${w.img.map((n,i)=>`<img src="${src(n)}" alt="${w.zh}" loading="lazy">`+(w.float&&w.float.after===i+1?`<figure class="p-float" aria-hidden="true"><img src="img/${w.float.img}" alt=""></figure>`:'')+(w.yt&&w.yt.after===i+1?`<figure class="p-yt"><div class="yt-frame"><iframe src="https://www.youtube-nocookie.com/embed/${w.yt.id}?rel=0&modestbranding=1" title="${w.yt.label}" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><figcaption class="mono"><span>${w.yt.label} ${w.yt.en}</span><a href="https://youtu.be/${w.yt.id}" target="_blank" rel="noopener">在 YouTube 觀看 →</a></figcaption></figure>`:'')+(w.smalls&&i===w.img.length-1?`<figure class="p-smalls">${w.smalls.map(n=>`<img src="img/${n}" alt="${w.zh}" loading="lazy">`).join('')}</figure>`:'')+(w.band&&w.band.after===i+1?`<figure class="p-band" aria-hidden="true"><img src="img/${w.band.img}" alt=""></figure>`:'')+(w.corner&&i===w.img.length-1?`<figure class="p-corner" aria-hidden="true"><img src="img/${w.corner}" alt=""></figure>`:'')+(w.reel&&w.reel.after===i+1?`<figure class="p-reel"><div class="reel-v">${w.reel.videos.map(v=>`<video src="img/${v}" autoplay muted loop playsinline preload="metadata"></video>`).join('')}</div><a class="reel-qr mono" href="${w.reel.url}" target="_blank" rel="noopener"><img src="img/${w.reel.qr}" alt="${w.reel.label} QR Code"><span>${w.reel.label}<br>${w.reel.en} →</span></a></figure>`:'')+(w.aux&&w.aux.after===i+1?`<figure class="p-aux"><img class="aux-tag" src="img/${w.aux.tag}" alt="" aria-hidden="true"><a class="aux-qr" href="${w.aux.url}" target="_blank" rel="noopener"><img src="img/${w.aux.qr}" alt="幸運籤詩互動網站 QR Code"></a><figcaption><span class="mono">INTERACTIVE · 蒐集幸運籤詩</span><p>${w.aux.zh}</p><p class="en">${w.aux.en}</p><a class="mono" href="${w.aux.url}" target="_blank" rel="noopener">開啟互動網站 Open →</a></figcaption></figure>`:'')).join('')}</div>
+  <div class="p-imgs${w.posters?' posters':''}">${w.img.map((n,i)=>`<img src="${src(n)}" alt="${w.zh}" loading="lazy">`+(w.float&&w.float.after===i+1?`<figure class="p-float" aria-hidden="true"><img src="img/${w.float.img}" alt=""></figure>`:'')+(w.yt&&w.yt.after===i+1?`<figure class="p-yt"><div class="yt-frame"><iframe src="https://www.youtube-nocookie.com/embed/${w.yt.id}?rel=0&modestbranding=1" title="${w.yt.label}" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><figcaption class="mono"><span>${w.yt.label} ${w.yt.en}</span><a href="https://youtu.be/${w.yt.id}" target="_blank" rel="noopener">在 YouTube 觀看 →</a></figcaption></figure>`:'')+(w.smalls&&i===w.img.length-1?`<figure class="p-smalls">${w.smalls.map(n=>`<img src="img/${n}" alt="${w.zh}" loading="lazy">`).join('')}</figure>`:'')+(w.band&&w.band.after===i+1?`<figure class="p-band" aria-hidden="true"><img src="img/${w.band.img}" alt=""></figure>`:'')+(w.corner&&i===w.img.length-1?`<figure class="p-corner${w.cornerCls?' '+w.cornerCls:''}" aria-hidden="true"><img src="img/${w.corner}" alt=""></figure>`:'')+(w.reel&&w.reel.after===i+1?`<figure class="p-reel"><div class="reel-v">${w.reel.videos.map(v=>`<video src="img/${v}" autoplay muted loop playsinline preload="metadata"></video>`).join('')}</div><a class="reel-qr mono" href="${w.reel.url}" target="_blank" rel="noopener"><img src="img/${w.reel.qr}" alt="${w.reel.label} QR Code"><span>${w.reel.label}<br>${w.reel.en} →</span></a></figure>`:'')+(w.aux&&w.aux.after===i+1?`<figure class="p-aux"><img class="aux-tag" src="img/${w.aux.tag}" alt="" aria-hidden="true"><a class="aux-qr" href="${w.aux.url}" target="_blank" rel="noopener"><img src="img/${w.aux.qr}" alt="幸運籤詩互動網站 QR Code"></a><figcaption><span class="mono">INTERACTIVE · 蒐集幸運籤詩</span><p>${w.aux.zh}</p><p class="en">${w.aux.en}</p><a class="mono" href="${w.aux.url}" target="_blank" rel="noopener">開啟互動網站 Open →</a></figcaption></figure>`:'')).join('')}</div>
   <div class="p-next mono"><span class="muted">下一件 Next</span><button type="button" id="p-next">${nx.zh} →</button></div>`;
   panel.hidden=false;panel.scrollTop=0;document.body.classList.add('locked');M.openPanel();document.getElementById('cursor').classList.remove('on');
   document.getElementById('p-close').onclick=closeP;{const pt=document.getElementById('p-title');pt.setAttribute('role','link');pt.tabIndex=0;pt.title='回到首頁 Back to home';pt.onclick=closeP;pt.onkeydown=e=>{if(e.key==='Enter')closeP()}}document.getElementById('p-next').onclick=()=>openP(nx.id);
@@ -932,16 +953,44 @@ b.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';r.setAttri
     const path=document.createElementNS(ns,'path');path.setAttribute('d',d||'');path.setAttribute('stroke-width',lw());svg.appendChild(path);return svg};
   const photoFor=(it,w,h)=>{if(!it.w){const im=document.createElement('img');im.src='img/portrait.jpg';im.alt='';im.loading='lazy';return im}
     const c=document.createElement('canvas');c.width=w;c.height=h;ready.then(()=>{if(!baseData){c.getContext('2d').drawImage(base,0,0,w,h);return}const px=applyWarps(scaleBase(w,h),w,h,parse(it.w));c.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(px),w,h),0,0)});return c};
+  // 合成成一張 JPG（黑白頭貼＋液化＋紅線），用 <img> 顯示，手機長按／電腦右鍵就能存圖
+  const compose=it=>it._img||(it._img=ready.then(()=>{const w=PW,h=PH,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');
+    let px;if(baseData){px=new Uint8ClampedArray(it.w?applyWarps(scaleBase(w,h),w,h,parse(it.w)):baseData.data)}else{x.drawImage(base,0,0,w,h);px=x.getImageData(0,0,w,h).data}
+    for(let i=0;i<px.length;i+=4){let g=(.299*px[i]+.587*px[i+1]+.114*px[i+2]-128)*1.05+128;g=g<0?0:g>255?255:g;px[i]=px[i+1]=px[i+2]=g;px[i+3]=255}
+    x.putImageData(new ImageData(px,w,h),0,0);x.save();x.scale(w/W,h/H);x.strokeStyle='#ff0000';x.lineCap='round';x.lineJoin='round';x.lineWidth=lw();
+    try{x.stroke(new Path2D(it.p||''))}catch(e){}x.restore();return c.toDataURL('image/jpeg',.9)}));
+  const imgFor=it=>{const im=new Image();im.alt='大家的思瑄 塗鴉';im.draggable=false;im.className='dd-shot';compose(it).then(u=>im.src=u);return im};
   const view=async(it)=>{await open();mode='view';wrap.style.display='none';edits().forEach(b=>b.style.display='none');
-    const b=document.createElement('div');b.className='dd-big';b.append(photoFor(it,PW,PH),svgFor(it.p));big.prepend(b);
+    const b=document.createElement('div');b.className='dd-big';b.append(imgFor(it));big.prepend(b);
     msg.textContent=new Date(it.t).toLocaleString('zh-TW',{timeZone:'Asia/Taipei',hour12:false})};
   let items=[];
+  // 逐格動畫：所有人的塗鴉依序疊在頭貼上輪播
+  const flip=document.getElementById('dd-flip'),fStage=document.getElementById('dd-flip-stage'),fN=document.getElementById('dd-flip-n');
+  const FPS_MS=170,reduceM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let fFrames=[],fIdx=0,fTimer=0,fPlaying=true,fSeen=false,fKey='';
+  const fShow=i=>{if(!fFrames.length)return;fIdx=(i+fFrames.length)%fFrames.length;const it=fFrames[fIdx];
+    if(!it.el){const d=imgFor(it.it);d.classList.add('fr');fStage.appendChild(d);it.el=d}
+    fStage.querySelectorAll('.fr.on').forEach(e=>e.classList.remove('on'));it.el.classList.add('on');
+    fN.textContent=String(fIdx+1).padStart(2,'0')+' / '+String(fFrames.length).padStart(2,'0')};
+  const fTick=()=>{clearTimeout(fTimer);if(!fPlaying||!fSeen||document.hidden)return;fShow(fIdx+1);fTimer=setTimeout(fTick,FPS_MS)};
+  const fSet=on=>{if(fPlaying===on)return;fPlaying=on;if(on)fTimer=setTimeout(fTick,FPS_MS);else clearTimeout(fTimer)};
+  // 按住暫停、放開繼續；手機長按跳出「儲存影像」選單時先停著，等下一次點畫面或 8 秒後再播
+  let fHold=0;const fResume=()=>{clearTimeout(fHold);fSet(true)};
+  fStage.addEventListener('pointerdown',()=>{clearTimeout(fHold);fSet(false)});
+  ['pointerup','pointerleave'].forEach(t=>fStage.addEventListener(t,e=>{if(e.pointerType==='mouse'||t==='pointerup')fResume()}));
+  fStage.addEventListener('pointercancel',()=>{clearTimeout(fHold);fHold=setTimeout(fResume,8000);document.addEventListener('pointerdown',fResume,{once:true,capture:true})});
+  fStage.addEventListener('contextmenu',()=>{clearTimeout(fHold);fHold=setTimeout(fResume,8000);document.addEventListener('pointerdown',fResume,{once:true,capture:true})});
+  document.addEventListener('visibilitychange',fTick);
+  new IntersectionObserver(es=>{fSeen=es.some(e=>e.isIntersecting);fTick()}).observe(fStage);
+  const fBuild=()=>{const list=items.slice(0,120).slice().reverse(),key=list.map(x=>x.t+':'+(x.p||'').length).join(',');if(key===fKey)return;fKey=key;
+    fStage.textContent='';fFrames=list.map(it=>({it}));flip.hidden=fFrames.length<2;fIdx=-1;if(fFrames.length)fShow(0);fTick();
+    let k=0;const pre=()=>{if(k>=fFrames.length)return;compose(fFrames[k++].it).then(()=>setTimeout(pre,30))};pre()};
   const render=()=>{grid.textContent='';count.textContent=items.length?items.length+' 張 drawings':'';
     if(!items.length&&db){status.textContent='還沒有人塗鴉，來當第一個吧。No doodles yet.';return}
     items.slice(0,240).forEach(it=>{const f=document.createElement('figure');f.className='dd-card';f.tabIndex=0;
       const tm=document.createElement('time');tm.textContent=new Date(it.t).toLocaleDateString('zh-TW',{timeZone:'Asia/Taipei',month:'numeric',day:'numeric'});
       f.append(photoFor(it,160,200),svgFor(it.p),tm);f.onclick=()=>view(it);f.onkeydown=e=>{if(e.key==='Enter')view(it)};grid.appendChild(f)});
-    if(items.length)status.textContent=''};
+    if(items.length)status.textContent='';fBuild()};
   const MAXP=60000,OK=/^[ML0-9 \-]*$/;
   sendBtn.onclick=async()=>{if(!db||!uid||!acts.length||sending)return;const d=ser('d'),w=ser('w');if(d.length+w.length>MAXP){msg.textContent='內容太多了，請少畫一點再送出。Too much to save.';return}
     sending=true;upd();msg.textContent='送出中… Sending…';
