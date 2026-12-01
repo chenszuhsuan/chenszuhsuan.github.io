@@ -387,6 +387,24 @@ footer.band{border-top:0;padding-block:28px 32px}
 .dd-status{font-size:12px;margin-top:10px}
 .novio{all:unset;cursor:pointer;color:#ff0000;border-bottom:1px dashed currentColor;padding:0 2px;margin:0 2px;transition:opacity .2s}
 .novio:hover{opacity:.7}
+.lang-t{display:inline-flex;align-items:center;gap:6px;margin-right:14px;font-size:10px;letter-spacing:0}
+.lang-t button{all:unset;cursor:pointer;box-sizing:border-box;width:26px;height:26px;border:1.5px solid currentColor;border-radius:50%;display:grid;place-items:center;line-height:1;opacity:.6;transition:opacity .2s,background .2s,color .2s}
+.lang-t button:hover{opacity:1}
+.lang-t button[aria-pressed="true"]{opacity:1;border-width:2px}
+.lang-t button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.intro .lead-es{display:none}
+html[data-lang=en] .intro .lead,html[data-lang=es] .intro .lead,html[data-lang=es] .intro .lead-en{display:none}
+html[data-lang=es] .intro .lead-es{display:block}
+.intro .lead-es{grid-column:1/-1;margin:0;font-family:var(--sans);font-weight:500;text-transform:none;text-align:justify;text-align-last:left}
+html[data-lang=en] .intro .lead-en,html[data-lang=es] .intro .lead-es{font-size:clamp(18px,1.75vw,28px);line-height:1.35;margin-top:calc(clamp(120px,13vw,210px) * 1.25 - 10px)}
+@media (max-width:900px){html[data-lang=en] .intro .lead-en,html[data-lang=es] .intro .lead-es{margin-top:110px;text-align:left}}
+.p-head .desc.en:empty{display:none}
+.work-title{margin:0;color:var(--fg)}
+.wt-btn,.views .wt-btn{all:unset;cursor:pointer;display:inline-flex;align-items:baseline;gap:.4em;color:var(--fg)}
+.wt-btn:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.wt-txt{display:none}
+.wt-btn.open .wt-ico{display:none}
+.wt-btn.open .wt-txt{display:inline;animation:novioIn .3s cubic-bezier(.2,.8,.2,1)}
 .novio-w{position:relative;display:inline-block}
 .novio-pop{position:absolute;left:0;top:calc(100% + 8px);z-index:5;width:max-content;max-width:min(240px,70vw);padding:8px 10px;background:#ff0000;color:#0a0a0a;font-size:12px;line-height:1.5;letter-spacing:.02em;text-transform:none;animation:novioIn .25s cubic-bezier(.2,.8,.2,1)}
 .novio-pop[hidden]{display:none}
@@ -467,7 +485,7 @@ footer.band{border-top:0;padding-block:28px 32px}
 .item .cap{opacity:1}
 .item .cap .nm{opacity:0;transition:opacity .25s}
 .item:hover .cap .nm,.item:focus-visible .cap .nm{opacity:1}
-@media (hover:none){.item .cap .nm{opacity:1}}
+@media (hover:none){.item.show .cap .nm{opacity:1}.item.show .cap .num{color:var(--red)}}
 .item .cap .num{font-weight:400;font-size:20px;line-height:1;margin-right:.4em;vertical-align:-3px;font-family:"Noto Sans TC","Segoe UI Symbol",sans-serif}
 .grid .item:hover .cap .num{color:var(--red)}
 /* 頭貼彩色 */
@@ -493,8 +511,8 @@ footer.band{border-top:0;padding-block:28px 32px}
 <div class="band">
 <div class="wrap">
   <header class="top">
-    <nav aria-label="主選單"><a href="#work">作品 Work</a><a href="#about">關於 About</a><a href="#cv">經歷 CV</a><a href="#contact">聯絡 Contact</a></nav>
-    <span class="clockbox"><button type="button" id="theme-t" class="theme-t" aria-label="切換深色／淺色模式 Light / Dark" title="點一下切換 LIGHT / DARK"><span class="tt-ico" aria-hidden="true">㋡</span><span class="tt-txt" aria-hidden="true"></span></button><span id="clock">--:--:--</span></span>
+    <nav aria-label="主選單"><a href="#work" data-i="nav1">作品 Work</a><a href="#about" data-i="nav2">關於 About</a><a href="#cv" data-i="nav3">經歷 CV</a><a href="#contact" data-i="nav4">聯絡 Contact</a></nav>
+    <span class="clockbox"><button type="button" id="theme-t" class="theme-t" aria-label="切換深色／淺色模式 Light / Dark" title="點一下切換 LIGHT / DARK"><span class="tt-ico" aria-hidden="true">㋡</span><span class="tt-txt" aria-hidden="true"></span></button><span class="lang-t mono" role="group" aria-label="語言 Language"><button type="button" data-l="zh" aria-pressed="true" lang="zh-Hant">中</button><button type="button" data-l="es" aria-pressed="false" lang="es">ES</button><button type="button" data-l="en" aria-pressed="false" lang="en">EN</button></span><span id="clock">--:--:--</span></span>
   </header>
 </div>
 
@@ -502,18 +520,19 @@ footer.band{border-top:0;padding-block:28px 32px}
 
 <div class="wrap">
   <section class="hero"><h1 aria-label="Chen Szu-Hsuan"><a class="home-l" href="#top" aria-label="回到首頁"><img class="name-mark" src="img/name-mark.png" alt="" aria-hidden="true"></a></h1></section>
-  <p class="kicker">EXHIBITION / INSTALLATION / BRAND / POSTER — TAIPEI, TW</p>
+  <p class="kicker" data-i="kicker">EXHIBITION / INSTALLATION / BRAND / POSTER — TAIPEI, TW</p>
 
   <section class="intro">
     <p class="lead">我關注人如何在空間裡被看見，也重新看見自己。從沉浸式展覽《看看你》、集體雕像《家鎖》到海洋議題互動裝置《鬼網》，我用<button data-f="exhibit">展覽與裝置</button>，把記憶、在地文化與日常感受，轉化成可以走進去、可以參與的經驗；同時也做<button data-f="brand">品牌</button>與<button data-f="poster">海報</button>設計。</p>
     <p class="lead-en">I am interested in how people are seen in space, and how they come to see themselves again. From the immersive exhibition LOOK YOU and the collective sculpture 家鎖 to GHOST GEAR, an interactive installation on ocean waste, I use exhibitions and installations to turn memory, local culture and everyday feeling into experiences you can walk into and take part in. I also work in branding and poster design.</p>
+    <p class="lead-es" lang="es">Me interesa cómo las personas son vistas en el espacio y cómo vuelven a verse a sí mismas. De la exposición inmersiva LOOK YOU y la escultura colectiva CANDADO FAMILIAR a GHOST GEAR, una instalación interactiva sobre los residuos del océano, uso exposiciones e instalaciones para convertir la memoria, la cultura local y las sensaciones cotidianas en experiencias en las que puedes entrar y participar. También diseño marcas y carteles.</p>
     <img class="portrait float" id="portrait" src="img/portrait.jpg" alt="陳思瑄的大頭照" draggable="false">
     <aside class="me">
       <div class="meta meta1">
-        <div>現居<br>台北，台灣</div>
-        <div>學歷<br>臺藝大 視傳系<br>2023–2027</div>
-        <div>專長<br>Exhibition / Installation<br>Branding / Poster</div>
-        <div>獲獎<br>Red Dot Award<br>iF Design 入圍</div>
+        <div data-i="m1">現居<br>台北，台灣</div>
+        <div data-i="m2">學歷<br>臺藝大 視傳系<br>2023–2027</div>
+        <div data-i="m3">專長<br>Exhibition / Installation<br>Branding / Poster</div>
+        <div data-i="m4">獲獎<br>Red Dot Award<br>iF Design 入圍</div>
       </div>
     </aside>
   </section>
@@ -523,7 +542,7 @@ footer.band{border-top:0;padding-block:28px 32px}
 <div class="wrap">
   <section id="work">
     <div class="work-head">
-      <div class="views" role="group" aria-label="檢視方式">View&nbsp;<button id="v-grid" aria-pressed="true">Grid</button> / <button id="v-list" aria-pressed="false">List</button></div>
+      <h2 class="views work-title" data-i="wtitle">作品集 Portfolio</h2><span hidden><button id="v-grid" aria-pressed="true">Grid</button><button id="v-list" aria-pressed="false">List</button></span>
       <div class="filters" role="group" aria-label="作品分類" id="filters"></div>
     </div>
     <div class="grid" id="grid"></div>
@@ -531,11 +550,11 @@ footer.band{border-top:0;padding-block:28px 32px}
   </section>
 
   <section class="block" id="cv">
-    <div class="label mono">經歷 CV</div>
+    <div class="label mono" data-i="cvl">經歷 CV</div>
     <div class="body cvwrap">
       <div>
-        <h3>AWARDS &amp; EXHIBITIONS</h3>
-        <dl class="cv mono">
+        <h3 data-i="cvh1">AWARDS &amp; EXHIBITIONS</h3>
+        <dl class="cv mono" data-i="cv1">
           <span class="y">2023</span><span>Red Dot Award｜怪美粒 Ugly Produce</span><span class="r">紅點獎</span>
           <span class="y"></span><span>iF Design Student Award</span><span class="r">全球 300 強</span>
           <span class="y"></span><span>臺灣國際學生創意設計大賽</span><span class="r">決選入圍</span>
@@ -553,8 +572,8 @@ footer.band{border-top:0;padding-block:28px 32px}
         </dl>
       </div>
       <div>
-        <h3>PRACTICE &amp; TEACHING</h3>
-        <dl class="cv mono">
+        <h3 data-i="cvh2">PRACTICE &amp; TEACHING</h3>
+        <dl class="cv mono" data-i="cv2">
           <span class="y">2025</span><span>富博創意有限公司</span><span class="r">設計實習</span>
           <span class="y"></span><span>小盒子藝術教育</span><span class="r">設計美學教師</span>
           <span class="y"></span><span>臺藝大 舞蹈系班級創作展｜事故現場</span><span class="r">主視覺設計</span>
@@ -574,11 +593,11 @@ footer.band{border-top:0;padding-block:28px 32px}
 <footer class="band">
   <div class="wrap foot mono">
     <div>
-      <a class="mark home-l" href="#top" aria-label="回到首頁">Szu-Hsuan</a>
-      <nav aria-label="頁尾選單"><a href="#work">Work</a><a href="#about">About</a><a href="#cv">CV</a><a href="#contact">Contact</a></nav>
+      <a class="mark home-l" href="#top" aria-label="回到首頁" data-i="fmark">Szu-Hsuan</a>
+      <nav aria-label="頁尾選單"><a href="#work" data-i="nav1">Work</a><a href="#about" data-i="nav2">About</a><a href="#cv" data-i="nav3">CV</a><a href="#contact" data-i="nav4">Contact</a></nav>
     </div>
-    <p>陳思瑄 Chen Szu-Hsuan，國立臺灣藝術大學視覺傳達設計系，從事展覽、空間裝置、品牌與海報設計。</p>
-    <p>合作洽詢：a0909040221@gmail.com<br>IG @2016_4_17_　Tel +886 0909040221<br>© 2026 Chen Szu-Hsuan. All rights reserved.</p>
+    <p data-i="f1">陳思瑄 Chen Szu-Hsuan，國立臺灣藝術大學視覺傳達設計系，從事展覽、空間裝置、品牌與海報設計。</p>
+    <p data-i="f2">合作洽詢：a0909040221@gmail.com<br>IG @2016_4_17_　Tel +886 0909040221<br>© 2026 Chen Szu-Hsuan. All rights reserved.</p>
   </div>
 </footer>
 
@@ -592,21 +611,21 @@ footer.band{border-top:0;padding-block:28px 32px}
 <div class="dr-scrim" id="dr-scrim" hidden></div>
 <aside class="drawer" id="drawer" aria-hidden="true">
   <section class="about drawer-in" id="about" aria-label="關於 About">
-    <div class="dr-head mono"><span>關於 About</span><button type="button" class="dr-x" id="dr-close" aria-label="關閉">關閉 Close ×</button></div>
+    <div class="dr-head mono"><span data-i="drh">關於 About</span><button type="button" class="dr-x" id="dr-close" aria-label="關閉" data-i="drx">關閉 Close ×</button></div>
     <div class="body">
       <div class="txt">
-        <p class="hello">你好，我是陳思瑄。<br><span class="office">design studi㋡</span></p>
+        <p class="hello" data-i="hello">你好，我是陳思瑄。<br><span class="office">design studi㋡</span></p>
       </div>
-      <p class="mono muted" style="max-width:60ch;line-height:1.8">陳思瑄，基隆人，我是一位視覺創作者、平面設計師。創作與實踐範疇涵蓋視覺設計、品牌設計、影像創作，以及展覽策劃與設計。擅長從日常生活中觀察地方文化與人的行為，並透過不同媒材進行視覺轉譯。</p>
+      <p class="mono muted" style="max-width:60ch;line-height:1.8" data-i="bio">陳思瑄，基隆人，我是一位視覺創作者、平面設計師。創作與實踐範疇涵蓋視覺設計、品牌設計、影像創作，以及展覽策劃與設計。擅長從日常生活中觀察地方文化與人的行為，並透過不同媒材進行視覺轉譯。</p>
       <dl class="facts mono" id="contact">
-        <div><dt>Email</dt><dd>a0909040221@gmail.com</dd></div>
+        <div><dt data-i="dtmail">Email</dt><dd>a0909040221@gmail.com</dd></div>
         <div><dt>Instagram</dt><dd>@2016_4_17_</dd></div>
-        <div><dt>Phone</dt><dd>+886 0909040221</dd></div>
-        <div><dt>Skills</dt><dd>Illustrator / Photoshop</dd></div>
+        <div><dt data-i="dtphone">Phone</dt><dd>+886 0909040221</dd></div>
+        <div><dt data-i="dtskills">Skills</dt><dd>Illustrator / Photoshop</dd></div>
       </dl>
       <div class="doodles" id="doodles">
-        <div class="dd-head mono"><span>大家的思瑄</span><span class="muted" id="dd-count"></span></div>
-        <p class="mono muted dd-hint">思瑄現在沒有<span class="novio-w"><button type="button" class="novio" id="novio" lang="es" aria-label="Novio，點一下翻譯並聽西班牙文發音" aria-describedby="novio-pop">Novio</button><span class="novio-pop" id="novio-pop" role="status" hidden>我喜歡善良單眼皮厚嘴唇的人❤<br>我喜歡狗狗</span></span>思瑄是大家的</p>
+        <div class="dd-head mono"><span data-i="ddh">大家的思瑄</span><span class="muted" id="dd-count"></span></div>
+        <p class="mono muted dd-hint"><span data-i="nv1">思瑄現在沒有</span><span class="novio-w"><button type="button" class="novio" id="novio" lang="es" aria-label="Novio，點一下翻譯並聽西班牙文發音" aria-describedby="novio-pop">Novio</button><span class="novio-pop" id="novio-pop" role="status" hidden data-i="nvpop">我喜歡善良單眼皮厚嘴唇的人❤<br>我喜歡狗狗</span></span><span data-i="nv2">思瑄是大家的</span></p>
         <div class="dd-flips">
         <div class="dd-flip" id="dd-flip" hidden>
           <div class="dd-flip-stage" id="dd-flip-stage" role="img" aria-label="所有塗鴉逐格輪播 Flipbook of all doodles"></div>
@@ -626,13 +645,18 @@ footer.band{border-top:0;padding-block:28px 32px}
   <div class="dd-stage">
     <div class="dd-canvas-wrap"><canvas id="dd-photo" class="dd-photo"></canvas><canvas id="dd-canvas"></canvas></div>
     <div class="dd-bar mono">
-      <span class="dd-tools" role="group" aria-label="工具"><button type="button" id="dd-t-pen" aria-pressed="true">畫筆 Pen</button><button type="button" id="dd-t-liq" aria-pressed="false">液化 Liquify</button><button type="button" id="dd-t-stamp" aria-pressed="false">㋡ 蓋章 Stamp</button></span>
-      <span class="dd-btns" role="group" aria-label="動作"><button type="button" id="dd-undo" title="Ctrl / ⌘ + Z">復原 Undo</button><button type="button" id="dd-redo" title="Ctrl / ⌘ + Shift + Z">重做 Redo</button><button type="button" id="dd-clear">清除 Clear</button><button type="button" id="dd-close">關閉 Close</button><button type="button" id="dd-own">用你的照片 Your photo</button><button type="button" id="dd-send" class="dd-send">送出 Send →</button><button type="button" id="dd-done" class="dd-send" hidden>完成 Done →</button><button type="button" id="dd-save" hidden>儲存 Save ↓</button></span><input type="file" id="dd-file" accept="image/*" hidden>
+      <span class="dd-tools" role="group" aria-label="工具"><button type="button" id="dd-t-pen" aria-pressed="true" data-i="pen">畫筆 Pen</button><button type="button" id="dd-t-liq" aria-pressed="false" data-i="liq">液化 Liquify</button><button type="button" id="dd-t-stamp" aria-pressed="false" data-i="stamp">㋡ 蓋章 Stamp</button></span>
+      <span class="dd-btns" role="group" aria-label="動作"><button type="button" id="dd-undo" title="Ctrl / ⌘ + Z" data-i="undo">復原 Undo</button><button type="button" id="dd-redo" title="Ctrl / ⌘ + Shift + Z" data-i="redo">重做 Redo</button><button type="button" id="dd-clear" data-i="clear">清除 Clear</button><button type="button" id="dd-close" data-i="mclose">關閉 Close</button><button type="button" id="dd-own">用你的照片 Your photo</button><button type="button" id="dd-send" class="dd-send" data-i="send">送出 Send →</button><button type="button" id="dd-done" class="dd-send" hidden data-i="done">完成 Done →</button><button type="button" id="dd-save" hidden data-i="save">儲存 Save ↓</button></span><input type="file" id="dd-file" accept="image/*" hidden>
     </div>
     <p class="mono dd-msg" id="dd-msg" aria-live="polite"></p>
   </div>
 </div>
 <script>
+let LANG='zh';
+const UI={zh:{close:"關閉 Close ✕",next:"下一件 Next",all:"全部 All",back:"回到首頁 Back to home",item:"項目",year:"年份",team:"團隊",role:"負責",yt:"在 YouTube 觀看 →",inter:"INTERACTIVE · 蒐集幸運籤詩",open:"開啟互動網站 Open →",qrA:"幸運籤詩互動網站 QR Code",ql:"「",qr:"」",own:"用你的照片 Your photo",backme:"換回思瑄 Back to me",drawings:" 張 drawings",boy:"男朋友"},
+ en:{close:"Close ✕",next:"Next",all:"All",back:"Back to home",item:"Project",year:"Year",team:"Team",role:"Role",yt:"Watch on YouTube →",inter:"INTERACTIVE · COLLECT FORTUNE SLIPS",open:"Open the interactive site →",qrA:"Fortune slip site QR code",ql:"“",qr:"”",own:"Your photo",backme:"Back to me",drawings:" drawings",boy:"boyfriend"},
+ es:{close:"Cerrar ✕",next:"Siguiente",all:"Todo",back:"Volver al inicio",item:"Proyecto",year:"Año",team:"Equipo",role:"Rol",yt:"Ver en YouTube →",inter:"INTERACTIVO · COLECCIONA TU FORTUNA",open:"Abrir la web interactiva →",qrA:"Código QR de la web de la fortuna",ql:"«",qr:"»",own:"Tu foto",backme:"Volver a Szu-Hsuan",drawings:" dibujos",boy:"男朋友"}};
+function U(k){return (UI[LANG]||UI.zh)[k]??UI.zh[k]}
 const CAT={exhibit:"二品・品質 Exhibition",brand:"一品・品味 Brand",poster:"三品・品性 Poster",more:"獲獎與其他 More"};
 const W=[
  {id:"look",cat:"exhibit",zh:"看看你 LOOK YOU",en:"沉浸式互動展覽",yr:"2023",team:"2 人團隊",role:"概念發想、主視覺設計、網站設計、動線規劃、展場佈置",
@@ -734,7 +758,7 @@ function render(){
     const b=document.createElement('button');b.className='item';b.type='button';
     if(wide){const p=PLACE[i%PLACE.length];b.style.gridColumn=`${p[0]} / span ${p[1]}`}
     b.innerHTML=`<div class="img"><img src="${src(w.img[0])}" alt="${w.zh}" loading="lazy"></div><div class="cap mono"><span><b class="num" aria-hidden="true">㋡</b><span class="nm">${pad(n)} ${w.zh}</span></span><span class="nm">${w.yr}</span></div>`;
-    b.onclick=()=>openP(w.id);g.appendChild(b);
+    b.onclick=e=>{if(matchMedia('(hover:none)').matches&&e.target.closest('.cap')){b.classList.toggle('show');return}openP(w.id)};g.appendChild(b);
     const r=document.createElement('button');r.className='row';r.type='button';
     r.innerHTML=`<span class="mono">${pad(n)}</span><span class="t">${w.zh}</span><span class="c mono">${w.en}</span><span class="d mono muted">${CAT[w.cat]}</span><span class="mono">${w.yr}</span>`;
     r.onclick=()=>openP(w.id);l.appendChild(r);
@@ -743,14 +767,14 @@ function render(){
 matchMedia('(max-width:900px)').addEventListener('change',render);
 // filters
 const fbox=document.getElementById('filters');
-[['all','全部 All'],...Object.entries(CAT)].forEach(([k,t])=>{const b=document.createElement('button');b.textContent=t;b.dataset.k=k;b.setAttribute('aria-pressed',k==='all');b.onclick=()=>setF(k);fbox.appendChild(b)});
+[['all',U('all')],...Object.entries(CAT)].forEach(([k,t])=>{const b=document.createElement('button');b.textContent=t;b.dataset.k=k;b.setAttribute('aria-pressed',k==='all');b.onclick=()=>setF(k);fbox.appendChild(b)});
 function setF(k){filter=k;fbox.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));render()}
 document.querySelectorAll('.lead button').forEach(b=>b.onclick=()=>{setF(b.dataset.f);document.getElementById('work').scrollIntoView({behavior:'smooth'})});
 // views
 const vg=document.getElementById('v-grid'),vl=document.getElementById('v-list');
 function view(v){g.hidden=v!=='grid';l.hidden=v!=='list';vg.setAttribute('aria-pressed',v==='grid');vl.setAttribute('aria-pressed',v==='list');try{localStorage.setItem('view',v)}catch(e){}}
 vg.onclick=()=>view('grid');vl.onclick=()=>view('list');
-try{const v=localStorage.getItem('view');if(v)view(v)}catch(e){}
+view('grid');
 render();
 // strip
 const strip=[...W.slice(0,10).map(w=>[w.id,w.img[0]]),...["poster-1","poster-3","poster-5","poster-7","poster-9"].map(p=>['posters',p]),...W.slice(10).map(w=>[w.id,w.img[0]])];
@@ -772,20 +796,20 @@ function openP(id,now){
   if(!now&&!wipeBusy&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const w0=W.find(w=>w.id===id);if(w0){wipe(w0,()=>openP(id,true));return}}
   const i=W.findIndex(w=>w.id===id);if(i<0)return;const w=W[i],nx=W[(i+1)%W.length];
   last=last||document.activeElement;
-  pin.innerHTML=`<div class="p-top"><div class="panel-bar mono"><span>${pad(i+1)} / ${pad(W.length)}　${CAT[w.cat]}</span><button type="button" id="p-close">關閉 Close ✕</button></div>
+  pin.innerHTML=`<div class="p-top"><div class="panel-bar mono"><span>${pad(i+1)} / ${pad(W.length)}　${CAT[w.cat]}</span><button type="button" id="p-close">${U('close')}</button></div>
   <h2 class="p-title" id="p-title">${w.zh}</h2>
   <p class="p-sub"><span>${w.en}</span><span>${w.yr}</span></p></div>
   <div class="p-head">
-    <p class="quote">「${w.q}」</p>
+    <p class="quote">${U('ql')}${w.q}${U('qr')}</p>
     <p class="desc">${w.d}</p>
     <p class="desc en">${w.e}</p>
-    <dl class="mono"><dt>項目</dt><dd>${w.en}</dd><dt>年份</dt><dd>${w.yr}</dd><dt>團隊</dt><dd>${w.team}</dd><dt>負責</dt><dd>${w.role}</dd>${(w.info||[]).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>
+    <dl class="mono"><dt>${U('item')}</dt><dd>${w.en}</dd><dt>${U('year')}</dt><dd>${w.yr}</dd><dt>${U('team')}</dt><dd>${w.team}</dd><dt>${U('role')}</dt><dd>${w.role}</dd>${(w.info||[]).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>
   </div>
   ${w.deco?`<div class="p-deco" aria-hidden="true"><img class="d-icons" src="img/${w.deco[0]}.png" alt=""><img class="d-prints" src="img/${w.deco[1]}.png" alt=""><img class="d-prints d2" src="img/${w.deco[1]}.png" alt=""></div>`:""}
-  <div class="p-imgs${w.posters?' posters':''}">${w.img.map((n,i)=>`<img src="${src(n)}" alt="${w.zh}" loading="lazy">`+(w.float&&w.float.after===i+1?`<figure class="p-float" aria-hidden="true"><img src="img/${w.float.img}" alt=""></figure>`:'')+(w.yt&&w.yt.after===i+1?`<figure class="p-yt"><div class="yt-frame"><iframe src="https://www.youtube-nocookie.com/embed/${w.yt.id}?rel=0&modestbranding=1" title="${w.yt.label}" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><figcaption class="mono"><span>${w.yt.label} ${w.yt.en}</span><a href="https://youtu.be/${w.yt.id}" target="_blank" rel="noopener">在 YouTube 觀看 →</a></figcaption></figure>`:'')+(w.smalls&&i===w.img.length-1?`<figure class="p-smalls">${w.smalls.map(n=>`<img src="img/${n}" alt="${w.zh}" loading="lazy">`).join('')}</figure>`:'')+(w.band&&w.band.after===i+1?`<figure class="p-band" aria-hidden="true"><img src="img/${w.band.img}" alt=""></figure>`:'')+(w.corner&&i===w.img.length-1?`<figure class="p-corner${w.cornerCls?' '+w.cornerCls:''}" aria-hidden="true"><img src="img/${w.corner}" alt=""></figure>`:'')+(w.reel&&w.reel.after===i+1?`<figure class="p-reel"><div class="reel-v">${w.reel.videos.map(v=>`<video src="img/${v}" autoplay muted loop playsinline preload="metadata"></video>`).join('')}</div><a class="reel-qr mono" href="${w.reel.url}" target="_blank" rel="noopener"><img src="img/${w.reel.qr}" alt="${w.reel.label} QR Code"><span>${w.reel.label}<br>${w.reel.en} →</span></a></figure>`:'')+(w.aux&&w.aux.after===i+1?`<figure class="p-aux"><img class="aux-tag" src="img/${w.aux.tag}" alt="" aria-hidden="true"><a class="aux-qr" href="${w.aux.url}" target="_blank" rel="noopener"><img src="img/${w.aux.qr}" alt="幸運籤詩互動網站 QR Code"></a><figcaption><span class="mono">INTERACTIVE · 蒐集幸運籤詩</span><p>${w.aux.zh}</p><p class="en">${w.aux.en}</p><a class="mono" href="${w.aux.url}" target="_blank" rel="noopener">開啟互動網站 Open →</a></figcaption></figure>`:'')).join('')}</div>
-  <div class="p-next mono"><span class="muted">下一件 Next</span><button type="button" id="p-next">${nx.zh} →</button></div>`;
-  panel.hidden=false;panel.scrollTop=0;document.body.classList.add('locked');M.openPanel();document.getElementById('cursor').classList.remove('on');
-  document.getElementById('p-close').onclick=closeP;{const pt=document.getElementById('p-title');pt.setAttribute('role','link');pt.tabIndex=0;pt.title='回到首頁 Back to home';pt.onclick=closeP;pt.onkeydown=e=>{if(e.key==='Enter')closeP()}}document.getElementById('p-next').onclick=()=>openP(nx.id);
+  <div class="p-imgs${w.posters?' posters':''}">${w.img.map((n,i)=>`<img src="${src(n)}" alt="${w.zh}" loading="lazy">`+(w.float&&w.float.after===i+1?`<figure class="p-float" aria-hidden="true"><img src="img/${w.float.img}" alt=""></figure>`:'')+(w.yt&&w.yt.after===i+1?`<figure class="p-yt"><div class="yt-frame"><iframe src="https://www.youtube-nocookie.com/embed/${w.yt.id}?rel=0&modestbranding=1" title="${w.yt.label}" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><figcaption class="mono"><span>${w.yt.label} ${w.yt.en}</span><a href="https://youtu.be/${w.yt.id}" target="_blank" rel="noopener">${U('yt')}</a></figcaption></figure>`:'')+(w.smalls&&i===w.img.length-1?`<figure class="p-smalls">${w.smalls.map(n=>`<img src="img/${n}" alt="${w.zh}" loading="lazy">`).join('')}</figure>`:'')+(w.band&&w.band.after===i+1?`<figure class="p-band" aria-hidden="true"><img src="img/${w.band.img}" alt=""></figure>`:'')+(w.corner&&i===w.img.length-1?`<figure class="p-corner${w.cornerCls?' '+w.cornerCls:''}" aria-hidden="true"><img src="img/${w.corner}" alt=""></figure>`:'')+(w.reel&&w.reel.after===i+1?`<figure class="p-reel"><div class="reel-v">${w.reel.videos.map(v=>`<video src="img/${v}" autoplay muted loop playsinline preload="metadata"></video>`).join('')}</div><a class="reel-qr mono" href="${w.reel.url}" target="_blank" rel="noopener"><img src="img/${w.reel.qr}" alt="${w.reel.label} QR Code"><span>${w.reel.label}<br>${w.reel.en} →</span></a></figure>`:'')+(w.aux&&w.aux.after===i+1?`<figure class="p-aux"><img class="aux-tag" src="img/${w.aux.tag}" alt="" aria-hidden="true"><a class="aux-qr" href="${w.aux.url}" target="_blank" rel="noopener"><img src="img/${w.aux.qr}" alt="${U('qrA')}"></a><figcaption><span class="mono">${U('inter')}</span><p>${w.aux.zh}</p><p class="en">${w.aux.en}</p><a class="mono" href="${w.aux.url}" target="_blank" rel="noopener">${U('open')}</a></figcaption></figure>`:'')).join('')}</div>
+  <div class="p-next mono"><span class="muted">${U('next')}</span><button type="button" id="p-next">${nx.zh} →</button></div>`;
+  panel.dataset.id=id;panel.hidden=false;panel.scrollTop=0;document.body.classList.add('locked');M.openPanel();document.getElementById('cursor').classList.remove('on');
+  document.getElementById('p-close').onclick=closeP;{const pt=document.getElementById('p-title');pt.setAttribute('role','link');pt.tabIndex=0;pt.title=U('back');pt.onclick=closeP;pt.onkeydown=e=>{if(e.key==='Enter')closeP()}}document.getElementById('p-next').onclick=()=>openP(nx.id);
   document.getElementById('p-close').focus();
 }
 function closeP(){panel.hidden=true;document.body.classList.remove('locked');if(last){last.focus();last=null}}
@@ -840,7 +864,7 @@ clock();setInterval(clock,1000);
 // ===== Novio：點一下翻成「男朋友」並念西班牙文 =====
 (()=>{const b=document.getElementById('novio');if(!b)return;let t=0;
   const pop=document.getElementById('novio-pop');
-  b.addEventListener('click',()=>{clearTimeout(t);const zh=b.textContent==='Novio';b.textContent=zh?'男朋友':'Novio';b.lang=zh?'zh-Hant':'es';pop.hidden=!zh;
+  b.addEventListener('click',()=>{clearTimeout(t);const zh=b.textContent==='Novio';b.textContent=zh?U('boy'):'Novio';b.lang=zh?(LANG==='en'?'en':'zh-Hant'):'es';pop.hidden=!zh;
     try{const ss=window.speechSynthesis;if(ss){ss.cancel();const u=new SpeechSynthesisUtterance('novio');u.lang='es-ES';u.rate=.9;const v=ss.getVoices().find(v=>/^es/i.test(v.lang));if(v)u.voice=v;ss.speak(u)}}catch(e){}
     if(zh)t=setTimeout(()=>{b.textContent='Novio';b.lang='es';pop.hidden=true},4500)})})();
 // ===== 頭貼拖曳 =====
@@ -851,14 +875,14 @@ clock();setInterval(clock,1000);
     el.style.left=x+'px';el.style.top=y+'px';el.style.right='auto'});
   const end=e=>{if(e.pointerId!==id)return;id=null;el.classList.remove('dragging')};
   let moved=false;el.addEventListener('pointerdown',()=>moved=true);const en=box.querySelector('.lead-en');
-  const place=()=>{if(moved||!en||innerWidth<=900){if(!moved){el.style.top='';el.style.left=''}return}const ld=box.querySelector('.lead');el.style.top=Math.max(0,(ld?ld.offsetTop:en.offsetTop)-el.offsetHeight-20)+'px';el.style.left=(box.clientWidth-el.offsetWidth)+'px'};place();el.addEventListener('load',place);addEventListener('resize',place);addEventListener('load',place);document.fonts&&document.fonts.ready.then(place);
+  const place=()=>{if(moved||!en||innerWidth<=900){if(!moved){el.style.top='';el.style.left=''}return}const ld=[...box.querySelectorAll('.lead,.lead-en,.lead-es')].find(e=>e.offsetParent);el.style.top=Math.max(0,(ld?ld.offsetTop:en.offsetTop)-el.offsetHeight-20)+'px';el.style.left=(box.clientWidth-el.offsetWidth)+'px'};place();el.addEventListener('load',place);addEventListener('resize',place);addEventListener('load',place);document.fonts&&document.fonts.ready.then(place);
   el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
 })();
 
 // ===== Contra 式字母散落 =====
 (()=>{
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  const leads=[...document.querySelectorAll('.intro .lead, .intro .lead-en')];if(!leads.length)return;const lead=leads[0];
+  const leads=[...document.querySelectorAll('.intro .lead, .intro .lead-en, .intro .lead-es')];if(!leads.length)return;const lead=leads[0];
   const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(tok=>{if(!tok)return;if(/^\s+$/.test(tok)){f.appendChild(document.createTextNode(tok));return}const isLatin=/^[\x00-\x7F]+$/.test(tok);const box=isLatin?document.createElement('span'):f;if(isLatin){box.style.whiteSpace='nowrap';f.appendChild(box)}[...tok].forEach(ch=>{const s=document.createElement('span');s.className='sc';s.textContent=ch;const prev=box.lastChild;if(!isLatin&&/[，。、；：！？》」）]/.test(ch)&&prev&&prev.nodeType===1){let w=prev;if(!prev.classList.contains('nb')){w=document.createElement('span');w.className='nb';w.style.whiteSpace='nowrap';box.replaceChild(w,prev);w.appendChild(prev)}w.appendChild(s)}else box.appendChild(s)})});c.replaceWith(f)}else walk(c)})};
   leads.forEach(walk);
   const chars=leads.flatMap(l=>[...l.querySelectorAll('.sc')]);
@@ -967,7 +991,7 @@ b.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';r.setAttri
   const saveBtn=document.getElementById('dd-save');saveBtn.onclick=()=>saveShot(big.querySelector('.dd-big .dd-shot')?.src,'szuhsuan-doodle-'+stamp()+'.jpg');
   // 用訪客自己的照片玩：只在訪客的瀏覽器裡處理，不上傳、不存檔、不進塗鴉牆
   const ownBtn=document.getElementById('dd-own'),doneBtn=document.getElementById('dd-done'),fileIn=document.getElementById('dd-file');
-  function setOwnUI(){const o=!!own;sendBtn.hidden=o;doneBtn.hidden=!o;ownBtn.textContent=o?'換回思瑄 Back to me':'用你的照片 Your photo'}
+  function setOwnUI(){const o=!!own;sendBtn.hidden=o;doneBtn.hidden=!o;ownBtn.textContent=o?U('backme'):U('own')}
   ownBtn.onclick=()=>{if(own){own=null;baseSharp=0;acts=[];redo=[];setOwnUI();rebuildPhoto();draw();upd();msg.textContent=db?'':msg.textContent;return}fileIn.value='';fileIn.click()};
   fileIn.onchange=()=>{const f=fileIn.files&&fileIn.files[0];if(!f)return;const u=URL.createObjectURL(f),im=new Image();
     im.onload=()=>{const ir=im.naturalWidth/im.naturalHeight,cr=PW/PH;let sw,sh,sx,sy;
@@ -979,7 +1003,7 @@ b.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';r.setAttri
   const ownShot=()=>{const c=document.createElement('canvas');c.width=PW;c.height=PH;const x=c.getContext('2d'),px=new Uint8ClampedArray(photoPx||ed().data);
     for(let i=0;i<px.length;i+=4){let g=(.299*px[i]+.587*px[i+1]+.114*px[i+2]-128)*1.05+128;g=g<0?0:g>255?255:g;px[i]=px[i+1]=px[i+2]=g;px[i+3]=255}
     x.putImageData(new ImageData(px,PW,PH),0,0);x.scale(PW/W,PH/H);x.strokeStyle='#ff0000';x.lineCap='round';x.lineJoin='round';x.lineWidth=lw();try{x.stroke(new Path2D(ser('d')))}catch(e){}return c.toDataURL('image/jpeg',.92)};
-  const backBtn=document.createElement('button');backBtn.type='button';backBtn.textContent='繼續畫 Keep drawing';backBtn.hidden=true;doneBtn.after(backBtn);
+  const backBtn=document.createElement('button');backBtn.type='button';backBtn.textContent='繼續畫 Keep drawing';backBtn.dataset.i='keep';backBtn.hidden=true;doneBtn.after(backBtn);
   doneBtn.onclick=()=>{if(!own||!acts.length)return;mode='view';const b=document.createElement('div');b.className='dd-big';const im=new Image();im.className='dd-shot';im.alt='我的塗鴉 My doodle';im.src=ownShot();b.append(im);big.prepend(b);
     wrap.style.display='none';edits().forEach(e=>e.style.display='none');doneBtn.hidden=true;backBtn.hidden=false;saveBtn.hidden=false;msg.textContent=''};
   backBtn.onclick=()=>{mode='draw';saveBtn.hidden=true;big.querySelector('.dd-big')?.remove();wrap.style.display='';edits().forEach(e=>e.style.display='');backBtn.hidden=true;setOwnUI();requestAnimationFrame(fit)};
@@ -1030,7 +1054,7 @@ b.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';r.setAttri
       if(pre){let j=0;const go=()=>{if(j>=fr.length)return;pre(fr[j++].it).then(()=>setTimeout(go,30))};go()}}}};
   const flipD=makeFlip('dd-flip',it=>imgFor(it),compose);
   const fBuild=()=>{const list=items.slice(0,120).slice().reverse();flipD.set(list,list.map(x=>x.t+':'+(x.p||'').length).join(','),2)};
-  const render=()=>{grid.textContent='';count.textContent=items.length?items.length+' 張 drawings':'';
+  const render=()=>{grid.textContent='';count.textContent=items.length?items.length+U('drawings'):'';
     if(!items.length&&db){status.textContent='還沒有人塗鴉，來當第一個吧。No doodles yet.';return}
     items.slice(0,240).forEach(it=>{const f=document.createElement('figure');f.className='dd-card';f.tabIndex=0;
       const tm=document.createElement('time');tm.textContent=new Date(it.t).toLocaleDateString('zh-TW',{timeZone:'Asia/Taipei',month:'numeric',day:'numeric'});
@@ -1082,6 +1106,209 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href="#top"]')
   const pn=document.getElementById('panel');if(pn&&!pn.hidden&&typeof closeP==='function')closeP();
   const dr=document.getElementById('drawer');if(dr&&dr.classList.contains('open'))document.getElementById('dr-close').click();
   scrollTo({top:0,behavior:'smooth'});if(location.hash)history.replaceState(null,'',location.pathname+location.search)});
+</script>
+<script>
+// ===== 語言切換 中／EN／ES =====
+const T={
+ nav1:{en:"Work",es:"Obras"},nav2:{en:"About",es:"Sobre mí"},nav3:{en:"CV",es:"Trayectoria"},nav4:{en:"Contact",es:"Contacto"},
+ kicker:{en:"EXHIBITION / INSTALLATION / BRAND / POSTER — TAIPEI, TW",es:"EXPOSICIÓN / INSTALACIÓN / MARCA / CARTEL — TAIPÉI, TW"},
+ m1:{en:"Based in<br>Taipei, Taiwan",es:"Vive en<br>Taipéi, Taiwán"},
+ m2:{en:"Education<br>NTUA, Visual Communication Design<br>2023–2027",es:"Estudios<br>NTUA, Diseño de Comunicación Visual<br>2023–2027"},
+ m3:{en:"Focus<br>Exhibition / Installation<br>Branding / Poster",es:"Especialidad<br>Exposición / Instalación<br>Marca / Cartel"},
+ m4:{en:"Awards<br>Red Dot Award<br>iF Design shortlist",es:"Premios<br>Red Dot Award<br>Finalista iF Design"},
+ wtitle:{en:"Portfolio",es:"Portafolio"},
+ cvl:{en:"CV",es:"Trayectoria"},
+ cvh1:{en:"AWARDS &amp; EXHIBITIONS",es:"PREMIOS Y EXPOSICIONES"},cvh2:{en:"PRACTICE &amp; TEACHING",es:"PRÁCTICA Y DOCENCIA"},
+ cv1:{en:`<span class="y">2023</span><span>Red Dot Award｜Ugly Produce</span><span class="r">Winner</span>
+<span class="y"></span><span>iF Design Student Award</span><span class="r">Global Top 300</span>
+<span class="y"></span><span>Taiwan International Student Design Competition</span><span class="r">Finalist</span>
+<span class="gap"></span>
+<span class="y">2024</span><span>EVA Air ESG Sustainable Innovation Design Competition</span><span class="r">Silver Award</span>
+<span class="y"></span><span>Times Young Creative Awards｜Shijiazhuang Tourism Identity</span><span class="r">Third Place</span>
+<span class="y"></span><span>Hi Café “Taiwan, So Beautiful” Coffee Cup Painting Competition</span><span class="r">Best Design Award</span>
+<span class="y"></span><span>Ministry of Education “Design Strategist” Program</span><span class="r">International Competition Grant</span>
+<span class="gap"></span>
+<span class="y">2025</span><span>Kunshan Mazu Cup Youth Lantern Design Competition</span><span class="r">Third Place</span>
+<span class="y"></span><span>Kaohsiung Classic Brand Upgrade Competition</span><span class="r">Finalist</span>
+<span class="gap"></span>
+<span class="y">2026</span><span>University Exhibition Facility Creative Design Competition</span><span class="r">Merit Award</span>
+<span class="y"></span><span>Co-construction: Research into Practice, the Dual Track of Art and Design｜Family Lock</span><span class="r">Exhibited</span>`,
+  es:`<span class="y">2023</span><span>Red Dot Award｜Ugly Produce</span><span class="r">Ganadora</span>
+<span class="y"></span><span>iF Design Student Award</span><span class="r">Top 300 mundial</span>
+<span class="y"></span><span>Concurso Internacional de Diseño Estudiantil de Taiwán</span><span class="r">Finalista</span>
+<span class="gap"></span>
+<span class="y">2024</span><span>Concurso de Diseño e Innovación Sostenible ESG de EVA Air</span><span class="r">Medalla de plata</span>
+<span class="y"></span><span>Times Young Creative Awards｜Identidad turística de Shijiazhuang</span><span class="r">Tercer puesto</span>
+<span class="y"></span><span>Concurso de pintura de tazas Hi Café “Taiwán, tan bonito”</span><span class="r">Premio al mejor diseño</span>
+<span class="y"></span><span>Programa “Estrategas del Diseño” del Ministerio de Educación</span><span class="r">Beca para concursos internacionales</span>
+<span class="gap"></span>
+<span class="y">2025</span><span>Copa Mazu de Kunshan, diseño de faroles para jóvenes</span><span class="r">Tercer puesto</span>
+<span class="y"></span><span>Concurso de renovación de marcas clásicas de Kaohsiung</span><span class="r">Finalista</span>
+<span class="gap"></span>
+<span class="y">2026</span><span>Concurso universitario de diseño creativo de instalaciones feriales</span><span class="r">Mención de honor</span>
+<span class="y"></span><span>Co-construcción: de la investigación a la práctica, la doble vía del arte y el diseño｜Candado familiar</span><span class="r">Expuesta</span>`},
+ cv2:{en:`<span class="y">2025</span><span>富博創意 Fubo Creative Co., Ltd.</span><span class="r">Design intern</span>
+<span class="y"></span><span>Little Box Art Education</span><span class="r">Design aesthetics teacher</span>
+<span class="y"></span><span>NTUA Dance Dept. class showcase｜Accident Scene</span><span class="r">Key visual</span>
+<span class="gap"></span>
+<span class="y">2026</span><span>DAiART</span><span class="r">Design course teacher</span>
+<span class="y"></span><span>Artist 韓宜汝 solo exhibition｜Into the Dream</span><span class="r">Key visual</span>
+<span class="y"></span><span>加達輪胎 tyre company</span><span class="r">Brand uniform &amp; illustration commission</span>
+<span class="gap"></span>
+<span class="y">2021</span><span>Er-Hsin High School, Advertising Design</span><span class="r">2021–2023</span>
+<span class="y">2023</span><span>National Taiwan University of Arts, Visual Communication Design</span><span class="r">2023–2027</span>`,
+  es:`<span class="y">2025</span><span>富博創意 Fubo Creative Co., Ltd.</span><span class="r">Prácticas de diseño</span>
+<span class="y"></span><span>Little Box, educación artística</span><span class="r">Profesora de estética del diseño</span>
+<span class="y"></span><span>Muestra de clase del Depto. de Danza de la NTUA｜Escena del accidente</span><span class="r">Imagen principal</span>
+<span class="gap"></span>
+<span class="y">2026</span><span>DAiART</span><span class="r">Profesora de cursos de diseño</span>
+<span class="y"></span><span>Exposición individual de la artista 韓宜汝｜Hacia el sueño</span><span class="r">Imagen principal</span>
+<span class="y"></span><span>加達輪胎, empresa de neumáticos</span><span class="r">Encargo de uniforme de marca e ilustración</span>
+<span class="gap"></span>
+<span class="y">2021</span><span>Instituto Er-Hsin, Diseño Publicitario</span><span class="r">2021–2023</span>
+<span class="y">2023</span><span>Universidad Nacional de las Artes de Taiwán, Diseño de Comunicación Visual</span><span class="r">2023–2027</span>`},
+ fmark:{en:"Szu-Hsuan",es:"Szu-Hsuan"},
+ f1:{en:"Chen Szu-Hsuan, Department of Visual Communication Design, National Taiwan University of Arts. Works across exhibitions, spatial installations, branding and poster design.",
+     es:"Chen Szu-Hsuan, Departamento de Diseño de Comunicación Visual, Universidad Nacional de las Artes de Taiwán. Trabaja en exposiciones, instalaciones espaciales, marcas y carteles."},
+ f2:{en:"Work inquiries: a0909040221@gmail.com<br>IG @2016_4_17_　Tel +886 0909040221<br>© 2026 Chen Szu-Hsuan. All rights reserved.",
+     es:"Colaboraciones: a0909040221@gmail.com<br>IG @2016_4_17_　Tel. +886 0909040221<br>© 2026 Chen Szu-Hsuan. Todos los derechos reservados."},
+ drh:{en:"About",es:"Sobre mí"},drx:{en:"Close ×",es:"Cerrar ×"},
+ hello:{en:"Hi, I’m Chen Szu-Hsuan.<br><span class=\"office\">design studi㋡</span>",es:"Hola, soy Chen Szu-Hsuan.<br><span class=\"office\">design studi㋡</span>"},
+ bio:{en:"I’m Chen Szu-Hsuan from Keelung, a visual creator and graphic designer. My work spans visual design, branding, moving image, and exhibition curation and design. I like observing local culture and the way people behave in everyday life, and translating them visually through different media.",
+      es:"Soy Chen Szu-Hsuan, de Keelung, creadora visual y diseñadora gráfica. Mi trabajo abarca diseño visual, diseño de marca, imagen en movimiento, y comisariado y diseño de exposiciones. Me gusta observar la cultura local y el comportamiento de las personas en la vida diaria, y traducirlos visualmente a través de distintos medios."},
+ dtmail:{es:"Correo"},dtphone:{es:"Teléfono"},dtskills:{es:"Programas"},
+ ddh:{en:"Everyone’s Szu-Hsuan",es:"La Szu-Hsuan de todos"},
+ nv1:{en:"Szu-Hsuan has no ",es:"Szu-Hsuan no tiene "},nv2:{en:" — Szu-Hsuan belongs to everyone",es:", Szu-Hsuan es de todos"},
+ nvpop:{en:"I like kind people with single eyelids and full lips ❤<br>I like dogs",es:"Me gustan las personas amables, de párpado sencillo y labios gruesos ❤<br>Me encantan los perritos"},
+ pen:{en:"Pen",es:"Lápiz"},liq:{en:"Liquify",es:"Licuar"},stamp:{en:"㋡ Stamp",es:"㋡ Sello"},undo:{en:"Undo",es:"Deshacer"},redo:{en:"Redo",es:"Rehacer"},
+ clear:{en:"Clear",es:"Borrar"},mclose:{en:"Close",es:"Cerrar"},send:{en:"Send →",es:"Enviar →"},done:{en:"Done →",es:"Listo →"},save:{en:"Save ↓",es:"Guardar ↓"},keep:{en:"Keep drawing",es:"Seguir dibujando"}
+};
+const CATL={zh:null,en:{exhibit:"Exhibition",brand:"Brand",poster:"Poster",more:"Awards & More"},es:{exhibit:"Exposición",brand:"Marca",poster:"Cartel",more:"Premios y más"}};
+const LW={
+ look:{en:{t:"LOOK YOU",s:"Immersive interactive exhibition",team:"Team of 2",role:"Concept, key visual, web design, visitor flow, installation",
+   q:"Look for: to search, and also to hope.",
+   d:"We are used to examining ourselves again and again under everyday gazes and other people’s eyes; the harder we judge, the easier it is to lose who we really are. This is an immersive exhibition: walk into the space with your phone, follow the objects and quiet cues, and through the exhibition’s eyes, take a good look at yourself again.",
+   info:[["Capacity","Max. 15 people per session"],["Duration","10–20 minutes"],["Interaction","URBAN BAKER; bring your own smartphone"],["Note","The space has stairs, please watch your step"]]},
+  es:{t:"LOOK YOU",s:"Exposición inmersiva e interactiva",team:"Equipo de 2",role:"Concepto, imagen principal, diseño web, recorrido y montaje",
+   q:"Look for: buscar, y también esperar.",
+   d:"Estamos acostumbrados a examinarnos una y otra vez bajo las miradas cotidianas y los ojos de los demás; cuanto más nos exigimos, más fácil es perder lo que somos de verdad. Es una exposición inmersiva: entra en el espacio con tu móvil, sigue los objetos y las señales poco a poco y, a través de la mirada de la exposición, vuelve a mirarte con calma.",
+   info:[["Aforo","Máx. 15 personas por sesión"],["Duración","10–20 minutos"],["Interacción","URBAN BAKER; trae tu propio smartphone"],["Aviso","El espacio tiene escaleras, cuidado al caminar"]]}},
+ kasuo:{en:{t:"FAMILY LOCK",s:"Collective sculpture · spatial installation",team:"Co-curated by 5 (簡宏勳, 陳怡君, 彭煒捷, 李元, 陳思瑄)",role:"Co-curation, installation making",
+   q:"Pulling, standing, memory, family, self.",
+   d:"Shown in 2026 at “Co-construction: Research into Practice, the Dual Track of Art and Design”. We used many threads of different colours, a metaphor for shackles and also for our memories and pasts. Each colour stands for what each of us felt about a photograph: sadness and joy, sorrow and anger, often intertwined, shown here as threads crossing one another. The photographs carry our stories, experiences and backgrounds: we were born into different families, and these different stories brought us together to make this work. Through it we want to tell you our stories, and you, looking at it right now, are part of the work too."},
+  es:{t:"CANDADO FAMILIAR",s:"Escultura colectiva · instalación espacial",team:"Comisariado colectivo de 5 personas (簡宏勳, 陳怡君, 彭煒捷, 李元, 陳思瑄)",role:"Co-comisariado, producción de la instalación",
+   q:"Tensión, firmeza, memoria, familia, yo.",
+   d:"Expuesta en 2026 en “Co-construcción: de la investigación a la práctica, la doble vía del arte y el diseño”. Usamos muchísimos hilos de colores distintos, metáfora de las cadenas y también de nuestros recuerdos y nuestro pasado. Cada color representa lo que cada uno sintió ante una fotografía: tristeza y alegría, pena y rabia, a menudo entrelazadas, expresadas aquí con hilos que se cruzan. Las fotos cuentan nuestras historias, vivencias y orígenes: nacimos en familias distintas y estas historias diferentes nos reunieron aquí para crear juntos la obra. Queremos contarte nuestras historias, y tú, que la estás mirando ahora, también formas parte de ella."}},
+ who:{en:{t:"WHO ARE YOU",s:"Beard culture exhibition",team:"Team of 5",role:"Concept, key visual, exhibition identity, website, photography",
+   q:"No hair on the lip, no grip on the job. A beard is not just hair, it is a language.",
+   d:"Dense hair textures fill the strokes of the character 鬍 (beard), and hand-drawn lines sketch bearded characters of every personality. Moving among them, visitors learn the symbols and cultural meanings behind different beard styles, and picture themselves: “If it were me, which beard would I have?” The exhibition looks at beards through three lenses: their history, regional symbols, and East Asian beard culture."},
+  es:{t:"WHO ARE YOU",s:"Exposición sobre la cultura de la barba",team:"Equipo de 5",role:"Concepto, imagen principal, identidad expositiva, web, fotografía",
+   q:"Labio sin pelo, trabajo sin firmeza. La barba no es solo pelo: es un lenguaje.",
+   d:"Densas texturas de pelo llenan los trazos del carácter 鬍 (barba), y líneas dibujadas a mano esbozan personajes barbudos de todo tipo. Al pasear entre ellos, el público descubre los símbolos y significados culturales de cada estilo de barba y se imagina a sí mismo: “Si fuera yo, ¿qué barba tendría?”. La exposición aborda la barba desde tres miradas: su historia, los símbolos regionales y la cultura de la barba en Asia oriental."}},
+ ghost:{en:{t:"GHOST GEAR",s:"Interactive installation on ocean issues",team:"Team of 3",role:"Concept, visual design, interaction (TouchDesigner), video",
+   q:"An ocean-issue work presented as an interactive installation.",
+   d:"Ghost gear is abandoned fishing gear and nets that keep fishing where we cannot see them, an indiscriminate attack on marine life. Visitors move the ghost nets with their hands as they drift among jellyfish; the likeness between the two shapes is exactly why so many creatures get caught."},
+  es:{t:"GHOST GEAR",s:"Instalación interactiva sobre el océano",team:"Equipo de 3",role:"Concepto, diseño visual, interacción (TouchDesigner), vídeo",
+   q:"Una obra sobre el océano presentada como instalación interactiva.",
+   d:"Las redes fantasma son aparejos y redes de pesca abandonados que siguen pescando donde no los vemos: un ataque indiscriminado contra la vida marina. El público mueve las redes con las manos mientras flotan entre medusas; el parecido entre ambas formas es justo lo que hace que tantos animales queden atrapados."}},
+ ciao:{en:{t:"CIAO",s:"Local culture & creative showcase",team:"Team of 3",role:"Concept, key visual, identity, visitor flow, installation",
+   q:"Every work is a sausage with its own flavour.",
+   d:"Built around “CIAO” (腸設展, a pun on sausage), we curated the results of a Local Culture course by 30 design students. Borrowing the idea that sausages vary by region and form, we set up a “Project as Sausage” framework: the casing as the brief’s limits, the filling as local fieldwork, the stuffing as design translation, bringing separate works together into one showcase.",
+   info:[["Dates","8–12 June 2026"],["On show","Local Culture course work by 30 design students"]]},
+  es:{t:"CIAO",s:"Muestra de cultura local y creatividad",team:"Equipo de 3",role:"Concepto, imagen principal, identidad, recorrido y montaje",
+   q:"Cada obra es un embutido con su propio sabor.",
+   d:"En torno a “CIAO” (腸設展, un juego de palabras con “salchicha”), comisariamos los resultados del curso de Cultura Local de 30 estudiantes de diseño. Partiendo de que las salchichas cambian según la región y la forma, creamos el marco “cada proyecto es una salchicha”: la tripa como los límites del encargo, el relleno como el trabajo de campo local y el embutido como la traducción al diseño, reuniendo obras independientes en una sola muestra.",
+   info:[["Fechas","8–12 de junio de 2026"],["Se expone","Trabajos del curso de Cultura Local de 30 estudiantes de diseño"]]}},
+ haven:{en:{t:"HAVEN BREW",s:"Yunlin soy sauce brand",team:"Solo project",role:"Concept, key visual, illustration, packaging, photography",
+   q:"Migrant birds come and go, resident birds stay; like time in Yunlin, flowing between brewing and resting.",
+   d:"Yunlin is the place in Taiwan with the strongest rhythm of time. From the Zhuoshui River mountains upstream to the Kouhu and Sihu wetlands downstream, time takes two forms here: one ferments into flavour in the soy vats, the other rests quietly as life on the tidal flats. Inspired by both, Haven Brew weaves Xiluo’s black-bean brewing culture together with the migratory birds of the coast, brewing a soy sauce that tastes of Yunlin."},
+  es:{t:"HAVEN BREW",s:"Marca de salsa de soja de Yunlin",team:"Proyecto individual",role:"Concepto, imagen principal, ilustración, packaging, fotografía",
+   q:"Las aves migratorias van y vienen, las residentes se quedan; como el tiempo en Yunlin, que fluye entre fermentar y descansar.",
+   d:"Yunlin es el lugar de Taiwán con el ritmo del tiempo más marcado. De las montañas del río Zhuoshui, río arriba, a los humedales de Kouhu y Sihu, río abajo, el tiempo tiene aquí dos formas: una fermenta y se vuelve sabor en las tinajas de soja; la otra descansa en silencio como vida en las llanuras de marea. Inspirada en ambas, Haven Brew entrelaza la tradición de fermentar soja negra de Xiluo con las aves migratorias de la costa, para elaborar una salsa de soja con sabor a Yunlin."}},
+ bonvente:{en:{t:"BON VENTÉ",s:"Oriental Beauty tea & fortune cookies",team:"Team of 2",role:"Concept, key visual, packaging, photography, web design",
+   q:"Turning misfortune into fortune.",
+   d:"In early Taiwan, Oriental Beauty tea was mocked as “bragging tea” because of its insect-bitten leaves, yet those bites give it its unique ripe-fruit and honey aroma, and a century later it has won awards at the AVPA world tea competition in France. We turned the marks left by the tea green leafhopper into a symbol of “turning misfortune into fortune”, paired the tea with fortune cookies, and built an interactive site where people can share their small misfortunes.",
+   yt:"Brand animation",aux:"Scan the QR code to enter the interactive site: write down a small misfortune, draw your own fortune slip, and collect your good luck."},
+  es:{t:"BON VENTÉ",s:"Té Oriental Beauty y galletas de la fortuna",team:"Equipo de 2",role:"Concepto, imagen principal, packaging, fotografía, diseño web",
+   q:"Convertir la mala suerte en buena suerte.",
+   d:"En los primeros tiempos de Taiwán, el té Oriental Beauty era objeto de burla como “té fanfarrón” por sus hojas mordidas por insectos; sin embargo, esas picaduras le dan su aroma único a fruta madura y miel, y un siglo después ha ganado premios en el concurso mundial de té AVPA en Francia. Convertimos las marcas de la cicadela verde del té en un símbolo de “convertir la mala suerte en buena suerte”, unimos el té con galletas de la fortuna y creamos una web interactiva para compartir pequeñas desgracias.",
+   yt:"Animación de marca",aux:"Escanea el código QR y entra en la web interactiva: escribe una pequeña desgracia, saca tu papel de la fortuna y colecciona tu buena suerte."}},
+ wax:{en:{t:"WAX O’CLOCK",s:"Fragrance sand wax brand",team:"Team of 5",role:"Concept, visual design, packaging, motion",
+   q:"Light it, sink in, feel the time.",
+   d:"WAX O’CLOCK is a fragrance sand wax brand about time and scent. Built around creating personal moments of rest, it lets you switch off completely for a short while and feel time and scent blend together. The day is divided into six everyday scent moments; sand wax burns for a limited time, turning a brief flame into a small pause in daily life.",
+   reel:"Gift box unboxing"},
+  es:{t:"WAX O’CLOCK",s:"Marca de cera de arena aromática",team:"Equipo de 5",role:"Concepto, diseño visual, packaging, animación",
+   q:"Enciéndela, sumérgete, siente el tiempo.",
+   d:"WAX O’CLOCK es una marca de cera de arena aromática centrada en el tiempo y el olor. Pensada para crear momentos personales de descanso, te deja desconectar del todo durante un rato y sentir cómo se mezclan el tiempo y el aroma. El día se divide en seis momentos aromáticos; la cera de arena arde durante un tiempo limitado, y esa llama breve se convierte en una pequeña pausa en la vida diaria.",
+   reel:"Unboxing de la caja regalo"}},
+ bound:{en:{t:"BOUND",s:"Beauty & skincare brand for athletes",team:"Team of 3",role:"Concept, key visual, motion design, packaging",
+   q:"Once misunderstood, now a trend.",
+   d:"The confident beauty athletes show in the arena has become an unstoppable trend. BOUND is a beauty and skincare brand made for athletes: from getting ready before the race to recovering after it, from the starting line to the podium, it backs you all the way."},
+  es:{t:"BOUND",s:"Marca de belleza y cuidado de la piel para deportistas",team:"Equipo de 3",role:"Concepto, imagen principal, motion design, packaging",
+   q:"Antes incomprendido, hoy tendencia.",
+   d:"La belleza segura de sí misma que los deportistas muestran en la pista se ha convertido en una tendencia imparable. BOUND es una marca de belleza y cuidado de la piel creada para deportistas: desde la preparación antes de la carrera hasta la recuperación después, desde la línea de salida hasta el podio, te acompaña en todo momento."}},
+ melon:{en:{t:"WATERMELON",s:"Watermelon poster series",team:"Solo project",role:"Poster design",
+   q:"A poster is a window for talking with the public on a flat surface.",
+   d:"Inspired by the everyday watermelon, the series explores the relationship between organic nature and geometric form. Rind patterns and flesh fibres become geometric shapes and texture modules, rearranged in many combinations to rebuild the watermelon’s visual tension on the poster."},
+  es:{t:"WATERMELON",s:"Serie de carteles de sandía",team:"Proyecto individual",role:"Diseño de carteles",
+   q:"El cartel es una ventana para conversar con el público sobre un plano.",
+   d:"Inspirada en la sandía de todos los días, la serie explora la relación entre la naturaleza orgánica y las formas geométricas. Las vetas de la corteza y las fibras de la pulpa se convierten en formas geométricas y módulos de textura que, combinados de muchas maneras, reconstruyen la tensión visual de la sandía en el cartel."}},
+ posters:{en:{t:"POSTER COLLECTION",s:"Selected posters",team:"Solo project",role:"Poster design",
+   q:"Where typography, material texture and media experiments meet, everything extra falls away and the purest inner character of the work shows.",
+   d:"Selected posters from 2024 to 2026."},
+  es:{t:"SELECCIÓN DE CARTELES",s:"Carteles seleccionados",team:"Proyecto individual",role:"Diseño de carteles",
+   q:"Donde se cruzan la tipografía, la textura de los materiales y la experimentación con los medios, lo superfluo desaparece y aparece el carácter más puro de la obra.",
+   d:"Selección de carteles de 2024 a 2026."}},
+ ugly:{en:{t:"UGLY PRODUCE",s:"Ugly produce makeover project",team:"Team of 4, team leader",role:"Team lead, concept, key visual, motion design, packaging",
+   q:"Red Dot Award 2023｜iF Design Student Award Top 300",
+   d:"Around the world, huge amounts of food are wasted just because they don’t look the way the market expects. Starting from “ugly produce”, we created playful characters from six oddly shaped fruits and vegetables, turning what was seen as flaws into recognisable visual features, and extended them to processed-food packaging and plantable seed-paper packaging. We also travelled to Berlin for the Red Dot award ceremony."},
+  es:{t:"UGLY PRODUCE",s:"Proyecto para frutas y verduras feas",team:"Equipo de 4, jefa de equipo",role:"Coordinación, concepto, imagen principal, motion design, packaging",
+   q:"Red Dot Award 2023｜iF Design Student Award Top 300",
+   d:"En todo el mundo se desperdician enormes cantidades de comida solo porque su aspecto no cumple lo que espera el mercado. A partir de las “frutas y verduras feas”, creamos personajes divertidos con seis piezas de formas raras, convertimos lo que se veía como defectos en rasgos visuales reconocibles y lo llevamos a envases de alimentos procesados y a packaging de papel con semillas que se puede plantar. Además viajamos a Berlín para la ceremonia de los Red Dot."}},
+ egg:{en:{t:"EGG³",s:"Modular inflatable booth system",team:"Team of 4",role:"Concept, booth design, visual design, pitch deck and presentation",
+   q:"University Exhibition Facility Creative Design Competition｜Merit Award",
+   d:"With the idea “1 + 1 > 2”, we combined tent modules with custom inflatable technology to propose a flexible, modular inflatable outdoor booth system that can become one large open booth, small closed booths, or a lounge area."},
+  es:{t:"EGG³",s:"Sistema modular de stands hinchables",team:"Equipo de 4",role:"Concepto, diseño del stand, diseño visual, presentación",
+   q:"Concurso universitario de diseño creativo de instalaciones feriales｜Mención de honor",
+   d:"Con la idea “1 + 1 > 2”, combinamos módulos de carpa con tecnología hinchable a medida para proponer un sistema de stands exteriores modular y flexible, que puede convertirse en un gran stand abierto, en stands pequeños cerrados o en una zona de descanso."}},
+ eva:{en:{t:"EVA AIR TRAVEL SLIPPERS",s:"In-cabin travel slippers",team:"Solo project",role:"Concept, product design, visual design, model making",
+   q:"2nd EVA Air ESG Sustainable Innovation Design Competition｜Silver Award",
+   d:"Built on sustainability and material reuse: blankets made from recycled in-flight plastic bottles become the slipper fabric, coiled netting forms the sole, and the straps become the upper and a storage structure, giving airline materials a second life. It won the Silver Award and international flight tickets for a design and culture trip to Italy."},
+  es:{t:"ZAPATILLAS DE VIAJE EVA AIR",s:"Zapatillas de cabina para viajar",team:"Proyecto individual",role:"Concepto, diseño de producto, diseño visual, maqueta",
+   q:"2.º Concurso de Diseño e Innovación Sostenible ESG de EVA Air｜Medalla de plata",
+   d:"Basadas en la sostenibilidad y la reutilización de materiales: las mantas hechas con botellas de plástico recicladas a bordo se convierten en la tela de las zapatillas, una red enrollada forma la suela y las correas se transforman en el empeine y en una estructura para guardarlas, dando una segunda vida a los materiales de la aerolínea. Ganó la medalla de plata y billetes internacionales para un viaje de diseño y cultura a Italia."}},
+ sjz:{en:{t:"SHIJIAZHUANG CITY TOURISM",s:"City tourism identity",team:"Solo project",role:"Concept, brand identity, illustration, IP design, applications",
+   q:"Times Young Creative Awards｜Third Place",
+   d:"Taking 石 (stone) from the city’s name as the visual idea, stone shapes become the logo and an IP character. The key visual redraws Shijiazhuang’s buildings, landmarks and city life as hand-drawn illustration, extended to packaging, stamps and drinks."},
+  es:{t:"TURISMO DE SHIJIAZHUANG",s:"Identidad turística de la ciudad",team:"Proyecto individual",role:"Concepto, identidad de marca, ilustración, diseño de personaje, aplicaciones",
+   q:"Times Young Creative Awards｜Tercer puesto",
+   d:"Tomando 石 (piedra) del nombre de la ciudad como idea visual, las formas de la piedra se convierten en el logotipo y en un personaje. La imagen principal vuelve a dibujar a mano los edificios, los lugares emblemáticos y la vida urbana de Shijiazhuang, y se extiende a envases, sellos y bebidas."}},
+ su:{en:{t:"MASTER SU’S MALT CANDY",s:"Classic Kaohsiung brand upgrade proposal",team:"Team of 3, team leader",role:"Team lead, illustration, concept, visual design, packaging, pitch",
+   q:"How can one sweetness mean different things to different generations?",
+   d:"Three brand proposals in three directions, heritage, fun and imagination: “Taste of Taiwan”, “Picking Up Sweetness” and “Childhood Playground”. A finalist in the competition, the design was approved by the brand and continued as a real collaboration after the contest."},
+  es:{t:"CARAMELO DE MALTA DEL SEÑOR SU",s:"Propuesta de renovación de una marca clásica de Kaohsiung",team:"Equipo de 3, jefa de equipo",role:"Coordinación, ilustración, concepto, diseño visual, packaging, presentación",
+   q:"¿Cómo puede un mismo dulzor significar cosas distintas para cada generación?",
+   d:"Tres propuestas de marca en tres direcciones, herencia, diversión e imaginación: “Sabor de Taiwán”, “Recoger la dulzura” y “Parque de la infancia”. Finalista en el concurso, el diseño fue aprobado por la marca y continuó como una colaboración real después del certamen."}}
+};
+const ORIG=new Map();
+function applyLang(l){
+  if(!UI[l])l='zh';LANG=l;const r=document.documentElement;r.dataset.lang=l;r.lang=l==='zh'?'zh-Hant':l;
+  try{localStorage.setItem('lang',l)}catch(e){}
+  document.querySelectorAll('[data-i]').forEach(el=>{if(!ORIG.has(el))ORIG.set(el,el.innerHTML);const t=T[el.dataset.i];el.innerHTML=(l!=='zh'&&t&&t[l]!=null)?t[l]:ORIG.get(el)});
+  W.forEach(w=>{if(!w._o)w._o=JSON.parse(JSON.stringify({zh:w.zh,en:w.en,team:w.team,role:w.role,q:w.q,d:w.d,e:w.e,info:w.info||null,yt:w.yt||null,reel:w.reel||null,aux:w.aux||null}));
+    const o=JSON.parse(JSON.stringify(w._o)),t=l==='zh'?null:(LW[w.id]||{})[l];
+    Object.assign(w,o);['info','yt','reel','aux'].forEach(k=>{if(w[k]===null)delete w[k]});if(!t)return;
+    w.zh=t.t;w.en=t.s;w.team=t.team;w.role=t.role;w.q=t.q;w.d=t.d;w.e='';if(t.info)w.info=t.info;else delete w.info;
+    if(w.yt)w.yt={...w.yt,label:t.yt||w.yt.en,en:''};if(w.reel)w.reel={...w.reel,label:t.reel||w.reel.en,en:''};if(w.aux)w.aux={...w.aux,zh:t.aux||w.aux.en,en:''}});
+  if(!CATL.zh)CATL.zh={...CAT};Object.assign(CAT,CATL[l]);
+  fbox.querySelectorAll('button').forEach(b=>b.textContent=b.dataset.k==='all'?U('all'):CAT[b.dataset.k]);
+  const own=document.getElementById('dd-own');if(own&&/Your photo|Tu foto/.test(own.textContent))own.textContent=U('own');
+  document.querySelectorAll('.lang-t button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+  render();if(!panel.hidden&&panel.dataset.id)openP(panel.dataset.id,true);
+  requestAnimationFrame(()=>dispatchEvent(new Event('resize')));
+}
+document.querySelectorAll('.lang-t button').forEach(b=>b.addEventListener('click',()=>applyLang(b.dataset.l)));
+(()=>{let l='zh';try{l=localStorage.getItem('lang')||'zh'}catch(e){}applyLang(l)})();
 </script>
 
 </body>
